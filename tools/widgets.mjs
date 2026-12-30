@@ -1,8 +1,8 @@
-import { HERO, LANGUAGE_COLOURS, TOOLS } from './config.mjs';
-import { box, canvas, icon, logo, measure, round, shade, text, title } from './draw.mjs';
+import { HERO, LANGUAGE_COLOURS, LAYERS, REPOS, SONG, TOOLS } from './config.mjs';
+import { box, canvas, icon, logo, measure, round, text, title } from './draw.mjs';
+import { trophies } from './trophies.mjs';
 
 const number = (n) => n.toLocaleString('en-US');
-const compact = (n) => (n >= 1000 ? `${round(Math.floor(n / 100) / 10)}k` : String(n));
 
 export const hero = (t, { w, h, nameSize, lineSize, nameY, lineY }) => {
   const total = 13;
@@ -32,64 +32,50 @@ export const hero = (t, { w, h, nameSize, lineSize, nameY, lineY }) => {
     title(HERO.name, w / 2, nameY, t.text, nameSize, 'middle') + lines, css.join(''));
 };
 
-/** Contribution skyline: one block per day, newest weeks top right. */
-export const skyline = (t, { days }, { w, h, weeks, period, ax, ay, bx, by, x0, y0, tall }) => {
-  const first = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
-  const cells = days.map((day, i) => ({ ...day, week: Math.floor((i + first) / 7), row: (i + first) % 7 }));
-  const lastWeek = cells.at(-1).week;
-  const shown = cells.filter((c) => c.week > lastWeek - weeks).map((c) => ({ ...c, week: c.week - (lastWeek - weeks + 1) }));
-  const max = Math.max(...shown.map((c) => c.count), 1);
-  const sum = shown.reduce((total, c) => total + c.count, 0);
-  const active = shown.filter((c) => c.count > 0).length;
-  const best = shown.reduce((a, b) => (b.count > a.count ? b : a));
-  const gap = 0.86;
-  const blocks = [...shown].sort((a, b) => b.week - a.week || a.row - b.row).map(({ week, row, count }) => {
-    const height = count === 0 ? 0 : 3 + tall * Math.sqrt(count / max);
-    const colour = count === 0 ? t.idle : t.greens[Math.min(3, Math.floor(Math.sqrt(count / max) * 4))];
-    const x = x0 + week * ax + row * bx;
-    const y = y0 - week * ay + row * by;
-    const [wx, wy, dx, dy] = [ax * gap, -ay * gap, bx * gap, by * gap];
-    const p = (...pts) => pts.map(([a, b]) => `${round(a)},${round(b)}`).join(' ');
-    const top = y - height;
-    const roof = `<polygon fill="${colour}" points="${p([x, top], [x + wx, top + wy], [x + wx + dx, top + wy + dy], [x + dx, top + dy])}"/>`;
-    if (height === 0) return roof;
-    return `<polygon fill="${shade(colour, 0.78)}" points="${p([x, top], [x + dx, top + dy], [x + dx, y + dy], [x, y])}"/>`
-      + `<polygon fill="${shade(colour, 0.6)}" points="${p([x + dx, top + dy], [x + dx + wx, top + dy + wy], [x + dx + wx, y + dy + wy], [x + dx, y + dy])}"/>${roof}`;
+/** Trophies for GitHub totals, each with a thin bar showing progress to the next grade. */
+export const trophyRow = (t, d, { w, cols }) => {
+  const won = trophies(d);
+  const perRow = Math.min(cols, won.length);
+  const cell = Math.min(150, w / perRow);
+  const row = 128;
+  const cups = won.map(({ label, value, rank, progress }, i) => {
+    const r = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, won.length - r * perRow);
+    const cx = w / 2 + (i % perRow - (inRow - 1) / 2) * cell;
+    const y = r * row;
+    const metal = rank.startsWith('S') ? t.gold : t.silver;
+    return `<g transform="translate(${round(cx - 28)} ${y + 4})" fill="${metal}"><path d="M11 9H4v6c0 8 5 13 12 14M45 9h7v6c0 8-5 13-12 14" fill="none" stroke="${metal}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+      + '<path d="M11 4h34v17c0 11-7 18-17 18S11 32 11 21ZM25.5 38h5v9h-5ZM19 46h18a2 2 0 0 1 2 2v4H17v-4a2 2 0 0 1 2-2Z"/></g>'
+      + title(rank, cx, y + 28, t.engraving, 14, 'middle')
+      + text(label, cx, y + 80, t.text, { size: 13, anchor: 'middle' }) + text(number(value), cx, y + 98, t.soft, { size: 12.5, anchor: 'middle' })
+      + box(cx - 30, y + 108, 60, 3, 1.5, t.idle) + box(cx - 30, y + 108, Math.max(3, 60 * progress), 3, 1.5, metal);
   }).join('');
-  const bestDate = new Date(`${best.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  return canvas(w, h, `${number(sum)} contributions in the last ${period}`, blocks
-    + title(number(sum), 6, 28, t.text, 26) + text(`contributions in the last ${period}`, 6, 48, t.soft, { size: 13 })
-    + text(`${active} active days`, w - 6, h - 26, t.text, { size: 13, anchor: 'end' })
-    + text(`Best day: ${best.count} on ${bestDate}`, w - 6, h - 8, t.soft, { size: 13, anchor: 'end' }));
+  const h = Math.ceil(won.length / perRow) * row + 24;
+  const caption = `${number(d.total)} contributions since ${d.since}, longest streak ${d.longestStreak} days`;
+  return canvas(w, h, `${won.map((x) => `${x.label} ${number(x.value)}, grade ${x.rank}`).join('. ')}. ${caption}`,
+    cups + text(caption, w / 2, h - 8, t.soft, { size: 12.5, anchor: 'middle' }));
 };
 
-/** One strip: four totals, then repos by language as a thin bar. */
-export const stats = (t, d, { w, legendCols }) => {
-  const totals = [[compact(d.commits), 'Commits'], [number(d.pullRequests), 'Pull requests'], [number(d.repos), 'Public repos'], [`${d.longestStreak} days`, 'Longest streak']];
+/** Public repos by language, as one thin bar. */
+export const languages = (t, d, { w, legendCols }) => {
   const inner = w - 12;
-  const numbers = totals.map(([value, label], i) => {
-    const x = 6 + (i + 0.5) * (inner / 4);
-    return title(value, x, 26, t.text, 22, 'middle') + text(label, x, 45, t.soft, { size: 12.5, anchor: 'middle' });
-  }).join('');
   const sum = d.languages.reduce((all, [, n]) => all + n, 0);
   const colour = (name) => LANGUAGE_COLOURS[name] ?? LANGUAGE_COLOURS.Other;
   let x = 6;
   const bar = d.languages.map(([name, n]) => {
     const width = (n / sum) * inner;
-    const part = box(x, 68, width - 2, 6, 3, colour(name));
+    const part = box(x, 6, width - 2, 6, 3, colour(name));
     x += width;
     return part;
   }).join('');
   const cell = inner / legendCols;
   const legend = d.languages.map(([name, n], i) => {
-    const y = 96 + Math.floor(i / legendCols) * 20;
+    const y = 34 + Math.floor(i / legendCols) * 20;
     const label = `${name} ${n}`;
     const left = 6 + (i % legendCols) * cell + (cell - measure(label, { size: 12.5 }).width - 13) / 2;
     return `<circle cx="${round(left + 4)}" cy="${y - 4.5}" r="4" fill="${colour(name)}"/>` + text(label, left + 13, y, t.soft, { size: 12.5 });
   }).join('');
-  const rows = Math.ceil(d.languages.length / legendCols);
-  const label = [...totals.map((i) => i.join(' ')), ...d.languages.map((l) => `${l.join(' ')} repos`)].join(', ');
-  return canvas(w, 84 + rows * 20, label, numbers + bar + legend);
+  return canvas(w, 22 + Math.ceil(d.languages.length / legendCols) * 20, `Public repos by language: ${d.languages.map((l) => l.join(' ')).join(', ')}`, bar + legend);
 };
 
 const wordmark = (t, parts, cx, y) => {
@@ -125,11 +111,56 @@ export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${li
   + text(lang, 370, 28, t.soft, { size: 12, anchor: 'end' })
   + `<circle cx="${round(362 - measure(lang, { size: 12 }).width)}" cy="24" r="4" fill="${LANGUAGE_COLOURS[lang]}"/>`);
 
+const covering = REPOS.filter((r) => r.covers);
+
+/** Which test layers each framework covers, as a dot grid. */
+export const coverage = (t, { w }) => {
+  const [nameWidth, top, rowHeight] = [220, 30, 32];
+  const cell = (w - 12 - nameWidth) / LAYERS.length;
+  const cx = (i) => 6 + nameWidth + (i + 0.5) * cell;
+  const heads = LAYERS.map((layer, i) => text(layer, cx(i), 16, t.soft, { size: 12.5, anchor: 'middle' })).join('');
+  const rows = covering.map(({ name, covers }, r) => {
+    const y = top + r * rowHeight;
+    return box(6, y, w - 12, 1, 0, t.line) + text(name, 6, y + 21, t.text, { size: 13 })
+      + LAYERS.map((layer, i) => (covers.includes(layer) ? `<circle cx="${round(cx(i))}" cy="${y + 16.5}" r="5" fill="${t.accent}"/>` : '')).join('');
+  }).join('');
+  return canvas(w, top + covering.length * rowHeight + 4, coverageLabel, heads + rows);
+};
+
+/** The same facts as a list, since six columns do not fit a phone. */
+export const coverageList = (t, { w }) => canvas(w, covering.length * 48, coverageLabel, covering.map(({ name, covers }, i) =>
+  (i ? box(6, i * 48, w - 12, 1, 0, t.line) : '') + text(name, 6, i * 48 + 20, t.text, { size: 13.5 })
+  + text(covers.join(' · '), 6, i * 48 + 38, t.soft, { size: 12.5 })).join(''));
+
+const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
+
+/** The song: a slim bar on desktop, a compact card on phones. The bars move gently. */
+export const song = (t, { w, h, cover, slim }) => {
+  const green = t.mode ? '#1ED760' : '#1AA34A';
+  const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
+  const bars = (heights, x, base) => heights.map((height, i) =>
+    `<g class="b" style="animation-delay:-${round((i * 0.37) % 1.2)}s">${box(x + i * 5, base - height, 3, height, 1.5, green)}</g>`).join('');
+  const top = (h - cover) / 2;
+  const left = 18 + cover + 14;
+  const call = 'Play on Spotify';
+  const details = slim
+    ? text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 })
+      + text(call, w - 46, 42.5, t.soft, { size: 12.5, anchor: 'end' }) + icon('siSpotify', w - 36, 30, 16, green)
+      + bars([9, 16, 12, 18, 7, 14, 10], w - 46 - measure(call, { size: 12.5 }).width - 53, 47)
+    : text(SONG.label, left, 30, green, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 })
+      + bars([7, 13, 9, 14], w - 58, 31) + icon('siSpotify', w - 34, 17, 14, green);
+  return canvas(w, h, `${SONG.name} by ${SONG.artist}. ${call}`,
+    `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>`
+    + `<clipPath id="cover"><rect x="18" y="${top}" width="${cover}" height="${cover}" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, top, cover)}</g>${details}`, css);
+};
+
 /** A link button, outlined like the repo cards. */
 export const link = (t, [key, label]) => {
   const size = 13;
   const full = Math.ceil(measure(label, { size }).width + 42);
   const globe = `<g transform="translate(12 13) scale(0.7)" fill="none" stroke="${t.soft}" stroke-width="2"><circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="3.8" ry="8.6"/><path d="M1.4 10h17.2"/></g>`;
+  const bars = `<path transform="translate(12 13)" fill="none" stroke="${t.soft}" stroke-width="2" stroke-linecap="round" d="M2 13V8M7 13V2M12 13V5"/>`;
+  const glyph = key === 'report' ? bars : key ? icon(key, 12, 13, 14, t.soft) : globe;
   return canvas(full, 40, label, `<rect x="4.5" y="4.5" width="${full - 9}" height="31" rx="8" fill="none" stroke="${t.line}"/>`
-    + `${key ? icon(key, 12, 13, 14, t.soft) : globe}${text(label, 31, 24.7, t.text, { size })}`);
+    + `${glyph}${text(label, 31, 24.7, t.text, { size })}`);
 };

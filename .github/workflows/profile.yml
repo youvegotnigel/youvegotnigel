@@ -27,6 +27,8 @@ jobs:
           cache-dependency-path: tools/package-lock.json
       - run: npm ci
         working-directory: tools
+      - run: npm test
+        working-directory: tools
       - run: npm run fetch && npm run build
         working-directory: tools
         env:
