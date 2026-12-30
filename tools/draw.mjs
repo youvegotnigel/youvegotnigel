@@ -56,7 +56,7 @@ export const icon = (key, x, y, size, fill) => {
 export const logo = (file, x, y, size) => {
   const source = readFileSync(new URL(`./logos/${file}`, import.meta.url));
   const place = `x="${round(x)}" y="${round(y)}" width="${size}" height="${size}"`;
-  if (file.endsWith('.png')) return `<image ${place} href="data:image/png;base64,${source.toString('base64')}"/>`;
+  if (!file.endsWith('.svg')) return `<image ${place} href="data:image/${file.endsWith('.png') ? 'png' : 'jpeg'};base64,${source.toString('base64')}"/>`;
   const [, tag, inner] = source.toString('utf8').match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
   // Logos share one document, so their gradient ids are prefixed to keep them apart.
   const prefix = file.replace(/\W/g, '');

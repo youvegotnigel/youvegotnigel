@@ -40,3 +40,7 @@
 <p align="center">
   <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/coverage-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/coverage-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Test layers by framework. nios: UI, API, accessibility, contract and security. pw-ts-framework: UI, API, accessibility and security. toolshop-ui-tests: UI and accessibility. toolshop-api-tests: API and contract. selenide-cucumber-framework: UI and BDD."></picture>
 </p>
+
+<p align="center">
+  <a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark.svg"><img src="assets/song-light.svg" width="390" alt="On repeat: My Only Vice (feat. The Weeknd) by Justice, on Spotify"></picture></a>
+</p>

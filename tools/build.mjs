@@ -15,6 +15,7 @@ const files = {
   'stats-mobile': (t) => widgets.stats(t, data, { w: 390, legendCols: 3 }),
   tools: (t) => widgets.tools(t, { cols: 7, size: 44, cell: 104, row: 92 }),
   'tools-mobile': (t) => widgets.tools(t, { cols: 4, size: 44, cell: 88, row: 92 }),
+  song: (t) => widgets.song(t),
   coverage: (t) => widgets.coverage(t, { w: 780 }),
   'coverage-mobile': (t) => widgets.coverageList(t, { w: 390 }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),

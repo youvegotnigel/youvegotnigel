@@ -1,4 +1,4 @@
-import { HERO, LANGUAGE_COLOURS, LAYERS, REPOS, TOOLS } from './config.mjs';
+import { HERO, LANGUAGE_COLOURS, LAYERS, REPOS, SONG, TOOLS } from './config.mjs';
 import { box, canvas, icon, logo, measure, round, shade, text, title } from './draw.mjs';
 
 const number = (n) => n.toLocaleString('en-US');
@@ -147,6 +147,19 @@ export const coverageList = (t, { w }) => canvas(w, covering.length * 48, covera
   + text(covers.join(' · '), 6, i * 48 + 38, t.soft, { size: 12.5 })).join(''));
 
 const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
+
+/** The song card, with gently moving bars. */
+export const song = (t) => {
+  const green = t.mode ? '#1ED760' : '#1AA34A';
+  const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
+  const bars = [7, 13, 9, 14].map((height, i) =>
+    `<g class="b" style="animation-delay:-${round(i * 0.37)}s">${box(332 + i * 5, 31 - height, 3, height, 1.5, green)}</g>`).join('');
+  return canvas(390, 96, `${SONG.label}: ${SONG.name} by ${SONG.artist}`,
+    `<rect x="6.5" y="4.5" width="377" height="87" rx="8" fill="none" stroke="${t.line}"/>`
+    + `<clipPath id="cover"><rect x="18" y="16" width="64" height="64" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, 16, 64)}</g>`
+    + text(SONG.label, 96, 30, green, { size: 12 }) + text(SONG.name, 96, 53, t.text, { size: 14 }) + text(SONG.artist, 96, 73, t.soft, { size: 13 })
+    + bars + icon('siSpotify', 356, 17, 14, green), css);
+};
 
 /** A link button, outlined like the repo cards. */
 export const link = (t, [key, label]) => {
