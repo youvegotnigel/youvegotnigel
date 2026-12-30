@@ -1,5 +1,5 @@
 import { HERO, LANGUAGE_COLOURS, TOOLS } from './config.mjs';
-import { box, canvas, icon, measure, round, shade, text, title } from './draw.mjs';
+import { box, canvas, icon, logo, measure, round, shade, text, title } from './draw.mjs';
 
 const number = (n) => n.toLocaleString('en-US');
 const compact = (n) => (n >= 1000 ? `${round(Math.floor(n / 100) / 10)}k` : String(n));
@@ -92,10 +92,31 @@ export const stats = (t, d, { w, legendCols }) => {
   return canvas(w, 84 + rows * 20, label, numbers + bar + legend);
 };
 
-/** Logos only, in a tidy grid. The names live on in the title and the README alt text. */
-export const tools = (t, { cols, size, cell, row }) =>
-  canvas(cols * cell, Math.ceil(TOOLS.length / cols) * row, `Tools: ${TOOLS.map(([, label]) => label).join(', ')}`,
-    TOOLS.map(([key], i) => icon(key, (i % cols) * cell + (cell - size) / 2, Math.floor(i / cols) * row + (row - size) / 2, size, t.text)).join(''));
+const wordmark = (t, parts, cx, y) => {
+  const options = { face: 'display', size: 16 };
+  let x = cx - parts.reduce((sum, [part]) => sum + measure(part, options).width, 0) / 2;
+  return parts.map(([part, colour]) => {
+    const drawn = text(part, x, y, colour ?? t.text, options);
+    x += measure(part, options).width;
+    return drawn;
+  }).join('');
+};
+
+/** Logos only, in brand colours; a short last row is centred. The names live on in the title and README alt text. */
+export const tools = (t, { cols, size, cell, row }) => {
+  const pick = (value) => (Array.isArray(value) ? value[t.mode] : value);
+  const rows = Math.ceil(TOOLS.length / cols);
+  return canvas(cols * cell, rows * row, `Tools: ${TOOLS.map((tool) => tool.label).join(', ')}`, TOOLS.map((tool, i) => {
+    const r = Math.floor(i / cols);
+    const inRow = Math.min(cols, TOOLS.length - r * cols);
+    const cx = ((cols - inRow) / 2 + (i % cols) + 0.5) * cell;
+    const cy = (r + 0.5) * row;
+    if (tool.wordmark) return wordmark(t, tool.wordmark, cx, cy + 5.5);
+    const full = size * (tool.scale ?? 1);
+    if (tool.logo) return logo(pick(tool.logo), cx - full / 2, cy - full / 2, full);
+    return icon(tool.icon, round(cx - full / 2), round(cy - full / 2), full, pick(tool.colour));
+  }).join(''));
+};
 
 export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${lines.join(' ')}`,
   `<rect x="6.5" y="4.5" width="377" height="87" rx="8" fill="none" stroke="${t.line}"/>`

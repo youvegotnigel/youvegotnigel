@@ -5,10 +5,12 @@ import * as icons from 'simple-icons';
 
 export const THEMES = {
   light: {
+    mode: 0,
     line: '#d1d9e0', text: '#1d1d1f', soft: '#6e6e73', idle: '#ebedf0', accent: '#28a745',
     greens: ['#a6e3b5', '#5fc97c', '#2fa84f', '#1b7f39'],
   },
   dark: {
+    mode: 1,
     line: '#3d444d', text: '#f5f5f7', soft: '#a1a1a6', idle: '#262b32', accent: '#30d158',
     greens: ['#1c5a30', '#23893f', '#2bb550', '#4be374'],
   },
@@ -48,6 +50,15 @@ export const box = (x, y, w, h, r, fill) =>
 export const icon = (key, x, y, size, fill) => {
   if (!icons[key]) throw new Error(`Unknown icon: ${key}`);
   return `<path transform="translate(${x} ${y}) scale(${size / 24})" fill="${fill}" d="${icons[key].path}"/>`;
+};
+
+/** A logo file from tools/logos, embedded so the widget stays a single file. */
+export const logo = (file, x, y, size) => {
+  const source = readFileSync(new URL(`./logos/${file}`, import.meta.url));
+  const place = `x="${round(x)}" y="${round(y)}" width="${size}" height="${size}"`;
+  if (file.endsWith('.png')) return `<image ${place} href="data:image/png;base64,${source.toString('base64')}"/>`;
+  const [, tag, inner] = source.toString('utf8').match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
+  return `<svg ${place} viewBox="${tag.match(/viewBox="([^"]+)"/)[1]}" fill="none">${inner.replace(/>\s+</g, '><').trim()}</svg>`;
 };
 
 /** A widget on a transparent background, so it sits directly on the page. */
