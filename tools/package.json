@@ -1,0 +1,14 @@
+{
+  "name": "profile-widgets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node fetch.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "fontkit": "^2.0.4",
+    "inter-ui": "^4.0.0",
+    "simple-icons": "11.0.0"
+  }
+}
