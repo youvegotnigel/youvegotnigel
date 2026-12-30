@@ -13,7 +13,8 @@ const files = {
   'skyline-mobile': (t) => widgets.skyline(t, data, { w: 390, h: 220, weeks: 26, period: 'six months', ax: 11.8, ay: 2.4, bx: 9.4, by: 4.4, x0: 6, y0: 156, tall: 40 }),
   stats: (t) => widgets.stats(t, data, { w: 780, legendCols: 6 }),
   'stats-mobile': (t) => widgets.stats(t, data, { w: 390, legendCols: 3 }),
-  tools: (t) => widgets.tools(t, { cols: 6, size: 36, cell: 72, row: 60 }),
+  tools: (t) => widgets.tools(t, { cols: 6, size: 44, cell: 104, row: 92 }),
+  'tools-mobile': (t) => widgets.tools(t, { cols: 4, size: 44, cell: 88, row: 92 }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),
   ...Object.fromEntries(LINKS.map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
 };

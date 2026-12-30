@@ -7,7 +7,7 @@ export const HERO = {
   lines: ['Lead QE and Test Automation Architect', 'Playwright and TypeScript', 'Selenide and Java', 'Making defects hard to introduce'],
 };
 
-// Six per row. Either a simple-icons `icon` with a `colour`, or a `logo` file from tools/logos.
+// Six per row on desktop, four on mobile. Either a simple-icons `icon` with a `colour`, or a `logo` file from tools/logos.
 // Use [light, dark] where one value does not suit both themes. `scale` enlarges wide, short logos.
 export const TOOLS = [
   // UI testing

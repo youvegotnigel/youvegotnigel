@@ -93,7 +93,7 @@ export const stats = (t, d, { w, legendCols }) => {
 };
 
 const wordmark = (t, parts, cx, y) => {
-  const options = { face: 'display', size: 16 };
+  const options = { face: 'display', size: 19 };
   let x = cx - parts.reduce((sum, [part]) => sum + measure(part, options).width, 0) / 2;
   return parts.map(([part, colour]) => {
     const drawn = text(part, x, y, colour ?? t.text, options);
@@ -102,7 +102,7 @@ const wordmark = (t, parts, cx, y) => {
   }).join('');
 };
 
-/** Logos only, in brand colours; a short last row is centred. The names live on in the title and README alt text. */
+/** Logos in brand colours with the name underneath; a short last row is centred. */
 export const tools = (t, { cols, size, cell, row }) => {
   const pick = (value) => (Array.isArray(value) ? value[t.mode] : value);
   const rows = Math.ceil(TOOLS.length / cols);
@@ -110,11 +110,12 @@ export const tools = (t, { cols, size, cell, row }) => {
     const r = Math.floor(i / cols);
     const inRow = Math.min(cols, TOOLS.length - r * cols);
     const cx = ((cols - inRow) / 2 + (i % cols) + 0.5) * cell;
-    const cy = (r + 0.5) * row;
-    if (tool.wordmark) return wordmark(t, tool.wordmark, cx, cy + 5.5);
+    const cy = r * row + 8 + size / 2;
+    const name = text(tool.label, cx, r * row + size + 28, t.soft, { size: 12, anchor: 'middle' });
+    if (tool.wordmark) return wordmark(t, tool.wordmark, cx, cy + 6.5) + name;
     const full = size * (tool.scale ?? 1);
-    if (tool.logo) return logo(pick(tool.logo), cx - full / 2, cy - full / 2, full);
-    return icon(tool.icon, round(cx - full / 2), round(cy - full / 2), full, pick(tool.colour));
+    if (tool.logo) return logo(pick(tool.logo), cx - full / 2, cy - full / 2, full) + name;
+    return icon(tool.icon, round(cx - full / 2), round(cy - full / 2), full, pick(tool.colour)) + name;
   }).join(''));
 };
 
