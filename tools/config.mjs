@@ -27,7 +27,7 @@ export const TOOLS = [
   // Languages, build and reporting
   { label: 'TypeScript', icon: 'siTypescript', colour: '#3178C6' },
   { label: 'JavaScript', icon: 'siJavascript', colour: ['#E3B800', '#F7DF1E'] },
-  { label: 'Java', icon: 'siOpenjdk', colour: ['#E76F00', '#F58A1F'] },
+  { label: 'Java', logo: 'java.svg', scale: 1.15 },
   { label: 'Python', icon: 'siPython', colour: ['#3776AB', '#4B8BBE'] },
   { label: 'Maven', icon: 'siApachemaven', colour: ['#C71A36', '#E8415B'] },
   { label: 'Allure', logo: 'allure.svg' },
