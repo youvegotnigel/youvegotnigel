@@ -148,17 +148,24 @@ export const coverageList = (t, { w }) => canvas(w, covering.length * 48, covera
 
 const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
 
-/** The song card, with gently moving bars. */
-export const song = (t) => {
+/** The song: a slim bar on desktop, a compact card on phones. The bars move gently. */
+export const song = (t, { w, h, cover, slim }) => {
   const green = t.mode ? '#1ED760' : '#1AA34A';
   const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
-  const bars = [7, 13, 9, 14].map((height, i) =>
-    `<g class="b" style="animation-delay:-${round(i * 0.37)}s">${box(332 + i * 5, 31 - height, 3, height, 1.5, green)}</g>`).join('');
-  return canvas(390, 96, `${SONG.label}: ${SONG.name} by ${SONG.artist}`,
-    `<rect x="6.5" y="4.5" width="377" height="87" rx="8" fill="none" stroke="${t.line}"/>`
-    + `<clipPath id="cover"><rect x="18" y="16" width="64" height="64" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, 16, 64)}</g>`
-    + text(SONG.label, 96, 30, green, { size: 12 }) + text(SONG.name, 96, 53, t.text, { size: 14 }) + text(SONG.artist, 96, 73, t.soft, { size: 13 })
-    + bars + icon('siSpotify', 356, 17, 14, green), css);
+  const bars = (heights, x, base) => heights.map((height, i) =>
+    `<g class="b" style="animation-delay:-${round((i * 0.37) % 1.2)}s">${box(x + i * 5, base - height, 3, height, 1.5, green)}</g>`).join('');
+  const top = (h - cover) / 2;
+  const left = 18 + cover + 14;
+  const call = 'Play on Spotify';
+  const details = slim
+    ? text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 })
+      + text(call, w - 46, 42.5, t.soft, { size: 12.5, anchor: 'end' }) + icon('siSpotify', w - 36, 30, 16, green)
+      + bars([9, 16, 12, 18, 7, 14, 10], w - 46 - measure(call, { size: 12.5 }).width - 53, 47)
+    : text(SONG.label, left, 30, green, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 })
+      + bars([7, 13, 9, 14], w - 58, 31) + icon('siSpotify', w - 34, 17, 14, green);
+  return canvas(w, h, `${SONG.name} by ${SONG.artist}. ${call}`,
+    `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>`
+    + `<clipPath id="cover"><rect x="18" y="${top}" width="${cover}" height="${cover}" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, top, cover)}</g>${details}`, css);
 };
 
 /** A link button, outlined like the repo cards. */

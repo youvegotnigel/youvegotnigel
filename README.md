@@ -42,5 +42,5 @@
 </p>
 
 <p align="center">
-  <a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark.svg"><img src="assets/song-light.svg" width="390" alt="On repeat: My Only Vice (feat. The Weeknd) by Justice, on Spotify"></picture></a>
+  <a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/song-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/song-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark.svg"><img src="assets/song-light.svg" alt="My Only Vice (feat. The Weeknd) by Justice. Play on Spotify"></picture></a>
 </p>
