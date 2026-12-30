@@ -7,24 +7,36 @@ export const HERO = {
   lines: ['Lead QE and Test Automation Architect', 'Playwright and TypeScript', 'Selenide and Java', 'Making defects hard to introduce'],
 };
 
-// [simple-icons key, label]
+// Six per row on desktop, four on mobile. Either a simple-icons `icon` with a `colour`, or a `logo` file from tools/logos.
+// Use [light, dark] where one value does not suit both themes. `scale` enlarges wide, short logos.
 export const TOOLS = [
-  ['siPlaywright', 'Playwright'],
-  ['siSelenium', 'Selenium'],
-  ['siCypress', 'Cypress'],
-  ['siCucumber', 'Cucumber'],
-  ['siTypescript', 'TypeScript'],
-  ['siOpenjdk', 'Java'],
-  ['siJavascript', 'JavaScript'],
-  ['siPython', 'Python'],
-  ['siPostman', 'Postman'],
-  ['siK6', 'k6'],
-  ['siApachejmeter', 'JMeter'],
-  ['siOwasp', 'OWASP ZAP'],
-  ['siGithubactions', 'Actions'],
-  ['siJenkins', 'Jenkins'],
-  ['siDocker', 'Docker'],
-  ['siAmazonaws', 'AWS'],
+  // UI testing
+  { label: 'Playwright', icon: 'siPlaywright', colour: '#2EAD33' },
+  { label: 'Selenium', icon: 'siSelenium', colour: '#43B02A' },
+  { label: 'Selenide', logo: ['selenide-light.svg', 'selenide-dark.svg'] },
+  { label: 'Cypress', icon: 'siCypress', colour: ['#1FA67A', '#69D3A7'] },
+  { label: 'Cucumber', icon: 'siCucumber', colour: ['#12A150', '#23D96C'] },
+  { label: 'TestNG', wordmark: [['Test', null], ['N', '#D32F2F'], ['G', '#FFB300']] },
+  // API, performance, security and accessibility
+  { label: 'Postman', icon: 'siPostman', colour: '#FF6C37' },
+  { label: 'Rest Assured', logo: ['rest-assured-light.png', 'rest-assured-dark.png'] },
+  { label: 'k6', icon: 'siK6', colour: '#7D64FF' },
+  { label: 'JMeter', icon: 'siApachejmeter', colour: ['#D22128', '#F0484F'], scale: 1.4 },
+  { label: 'OWASP ZAP', icon: 'siOwasp', colour: ['#00549E', '#4A9BE8'] },
+  { label: 'axe-core', logo: 'axe.png' },
+  // Languages, build and reporting
+  { label: 'TypeScript', icon: 'siTypescript', colour: '#3178C6' },
+  { label: 'JavaScript', icon: 'siJavascript', colour: ['#E3B800', '#F7DF1E'] },
+  { label: 'Java', icon: 'siOpenjdk', colour: ['#E76F00', '#F58A1F'] },
+  { label: 'Python', icon: 'siPython', colour: ['#3776AB', '#4B8BBE'] },
+  { label: 'Maven', icon: 'siApachemaven', colour: ['#C71A36', '#E8415B'] },
+  { label: 'Allure', logo: 'allure.svg' },
+  // CI and cloud
+  { label: 'GitHub Actions', icon: 'siGithubactions', colour: '#2088FF' },
+  { label: 'Jenkins', icon: 'siJenkins', colour: '#D24939' },
+  { label: 'Azure DevOps', icon: 'siAzuredevops', colour: ['#0078D7', '#2B95E9'] },
+  { label: 'Docker', icon: 'siDocker', colour: '#2496ED' },
+  { label: 'AWS', icon: 'siAmazonaws', colour: '#FF9900' },
 ];
 
 // Same size, same treatment. Each becomes assets/repo-<file>-*.svg

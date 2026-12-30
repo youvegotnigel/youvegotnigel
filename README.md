@@ -22,11 +22,7 @@
 <h4 align="center">What I work with</h4>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Cypress, Cucumber, TypeScript, Java, JavaScript, Python, Postman, k6, JMeter, OWASP ZAP, GitHub Actions, Jenkins, Docker and AWS"></picture>
-</p>
-
-<p align="center">
-  Also Selenide, Rest Assured, axe-core, TestNG, Maven, Azure DevOps and Allure.
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/tools-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Selenide, Cypress, Cucumber, TestNG, Postman, Rest Assured, k6, JMeter, OWASP ZAP, axe-core, TypeScript, JavaScript, Java, Python, Maven, Allure, GitHub Actions, Jenkins, Azure DevOps, Docker and AWS"></picture>
 </p>
 
 <h4 align="center">What I have built</h4>
