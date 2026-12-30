@@ -7,16 +7,14 @@ import * as widgets from './widgets.mjs';
 const data = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
 const files = {
-  hero: (t) => widgets.hero(t, { w: 780, h: 200, nameSize: 58, lineSize: 24, nameY: 98, lineY: 147 }),
-  'hero-mobile': (t) => widgets.hero(t, { w: 390, h: 170, nameSize: 39, lineSize: 17.5, nameY: 82, lineY: 122 }),
-  skyline: (t) => widgets.skyline(t, data, { w: 780, h: 420, weeks: 53, period: 'year', ax: 11.6, ay: 3.9, bx: 14, by: 7.4, x0: 34, y0: 330, tall: 88 }),
-  'skyline-mobile': (t) => widgets.skyline(t, data, { w: 390, h: 390, weeks: 26, period: 'six months', ax: 10, ay: 4.4, bx: 9.4, by: 6.6, x0: 32, y0: 282, tall: 76 }),
-  stats: (t) => widgets.stats(t, data),
-  streak: (t) => widgets.streak(t, data),
-  languages: (t) => widgets.languages(t, data),
-  rhythm: (t) => widgets.rhythm(t, data),
-  dock: (t) => widgets.dock(t, { w: 780, cols: 8, size: 58, rowHeight: 104 }),
-  'dock-mobile': (t) => widgets.dock(t, { w: 390, cols: 4, size: 58, rowHeight: 104 }),
+  hero: (t) => widgets.hero(t, { w: 780, h: 84, nameSize: 32, lineSize: 16, nameY: 36, lineY: 68 }),
+  'hero-mobile': (t) => widgets.hero(t, { w: 390, h: 84, nameSize: 30, lineSize: 16, nameY: 36, lineY: 68 }),
+  skyline: (t) => widgets.skyline(t, data, { w: 780, h: 210, weeks: 53, period: 'year', ax: 13, ay: 1.8, bx: 10, by: 4, x0: 6, y0: 160, tall: 46 }),
+  'skyline-mobile': (t) => widgets.skyline(t, data, { w: 390, h: 220, weeks: 26, period: 'six months', ax: 11.8, ay: 2.4, bx: 9.4, by: 4.4, x0: 6, y0: 156, tall: 40 }),
+  stats: (t) => widgets.stats(t, data, { w: 780, legendCols: 6 }),
+  'stats-mobile': (t) => widgets.stats(t, data, { w: 390, legendCols: 3 }),
+  tools: (t) => widgets.tools(t, { w: 780, cols: 8 }),
+  'tools-mobile': (t) => widgets.tools(t, { w: 390, cols: 4 }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),
   ...Object.fromEntries(LINKS.map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
 };
