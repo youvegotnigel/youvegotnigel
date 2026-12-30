@@ -5,11 +5,11 @@ import * as icons from 'simple-icons';
 
 export const THEMES = {
   light: {
-    card: '#f5f5f7', raised: '#ffffff', text: '#1d1d1f', soft: '#6e6e73', idle: '#e3e3e8', accent: '#28a745',
+    line: '#d1d9e0', text: '#1d1d1f', soft: '#6e6e73', idle: '#ebedf0', accent: '#28a745',
     greens: ['#a6e3b5', '#5fc97c', '#2fa84f', '#1b7f39'],
   },
   dark: {
-    card: '#1d1d1f', raised: '#2c2c2e', text: '#f5f5f7', soft: '#a1a1a6', idle: '#333336', accent: '#30d158',
+    line: '#3d444d', text: '#f5f5f7', soft: '#a1a1a6', idle: '#262b32', accent: '#30d158',
     greens: ['#1c5a30', '#23893f', '#2bb550', '#4be374'],
   },
 };
@@ -50,10 +50,10 @@ export const icon = (key, x, y, size, fill) => {
   return `<path transform="translate(${x} ${y}) scale(${size / 24})" fill="${fill}" d="${icons[key].path}"/>`;
 };
 
-/** A card. The 6px outer gutter spaces neighbours in the README. */
-export const card = (w, h, label, theme, body, css = '') =>
+/** A widget on a transparent background, so it sits directly on the page. */
+export const canvas = (w, h, label, body, css = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${label}</title>`
-  + `${css ? `<style>${css}</style>` : ''}${box(6, 6, w - 12, h - 12, 26, theme.card)}${body}</svg>\n`;
+  + `${css ? `<style>${css}</style>` : ''}${body}</svg>\n`;
 
 /** Darken a hex colour: 1 keeps it, 0 is black. */
 export const shade = (hex, amount) =>
