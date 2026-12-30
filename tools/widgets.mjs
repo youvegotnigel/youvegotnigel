@@ -1,8 +1,8 @@
 import { HERO, LANGUAGE_COLOURS, LAYERS, REPOS, SONG, TOOLS } from './config.mjs';
-import { box, canvas, icon, logo, measure, round, shade, text, title } from './draw.mjs';
+import { box, canvas, icon, logo, measure, round, text, title } from './draw.mjs';
+import { trophies } from './trophies.mjs';
 
 const number = (n) => n.toLocaleString('en-US');
-const compact = (n) => (n >= 1000 ? `${round(Math.floor(n / 100) / 10)}k` : String(n));
 
 export const hero = (t, { w, h, nameSize, lineSize, nameY, lineY }) => {
   const total = 13;
@@ -32,64 +32,50 @@ export const hero = (t, { w, h, nameSize, lineSize, nameY, lineY }) => {
     title(HERO.name, w / 2, nameY, t.text, nameSize, 'middle') + lines, css.join(''));
 };
 
-/** Contribution skyline: one block per day, newest weeks top right. */
-export const skyline = (t, { days }, { w, h, weeks, period, ax, ay, bx, by, x0, y0, tall }) => {
-  const first = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
-  const cells = days.map((day, i) => ({ ...day, week: Math.floor((i + first) / 7), row: (i + first) % 7 }));
-  const lastWeek = cells.at(-1).week;
-  const shown = cells.filter((c) => c.week > lastWeek - weeks).map((c) => ({ ...c, week: c.week - (lastWeek - weeks + 1) }));
-  const max = Math.max(...shown.map((c) => c.count), 1);
-  const sum = shown.reduce((total, c) => total + c.count, 0);
-  const active = shown.filter((c) => c.count > 0).length;
-  const best = shown.reduce((a, b) => (b.count > a.count ? b : a));
-  const gap = 0.86;
-  const blocks = [...shown].sort((a, b) => b.week - a.week || a.row - b.row).map(({ week, row, count }) => {
-    const height = count === 0 ? 0 : 3 + tall * Math.sqrt(count / max);
-    const colour = count === 0 ? t.idle : t.greens[Math.min(3, Math.floor(Math.sqrt(count / max) * 4))];
-    const x = x0 + week * ax + row * bx;
-    const y = y0 - week * ay + row * by;
-    const [wx, wy, dx, dy] = [ax * gap, -ay * gap, bx * gap, by * gap];
-    const p = (...pts) => pts.map(([a, b]) => `${round(a)},${round(b)}`).join(' ');
-    const top = y - height;
-    const roof = `<polygon fill="${colour}" points="${p([x, top], [x + wx, top + wy], [x + wx + dx, top + wy + dy], [x + dx, top + dy])}"/>`;
-    if (height === 0) return roof;
-    return `<polygon fill="${shade(colour, 0.78)}" points="${p([x, top], [x + dx, top + dy], [x + dx, y + dy], [x, y])}"/>`
-      + `<polygon fill="${shade(colour, 0.6)}" points="${p([x + dx, top + dy], [x + dx + wx, top + dy + wy], [x + dx + wx, y + dy + wy], [x + dx, y + dy])}"/>${roof}`;
+/** Trophies for GitHub totals, each with a thin bar showing progress to the next grade. */
+export const trophyRow = (t, d, { w, cols }) => {
+  const won = trophies(d);
+  const perRow = Math.min(cols, won.length);
+  const cell = Math.min(150, w / perRow);
+  const row = 128;
+  const cups = won.map(({ label, value, rank, progress }, i) => {
+    const r = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, won.length - r * perRow);
+    const cx = w / 2 + (i % perRow - (inRow - 1) / 2) * cell;
+    const y = r * row;
+    const metal = rank.startsWith('S') ? t.gold : t.silver;
+    return `<g transform="translate(${round(cx - 28)} ${y + 4})" fill="${metal}"><path d="M11 9H4v6c0 8 5 13 12 14M45 9h7v6c0 8-5 13-12 14" fill="none" stroke="${metal}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+      + '<path d="M11 4h34v17c0 11-7 18-17 18S11 32 11 21ZM25.5 38h5v9h-5ZM19 46h18a2 2 0 0 1 2 2v4H17v-4a2 2 0 0 1 2-2Z"/></g>'
+      + title(rank, cx, y + 28, t.engraving, 14, 'middle')
+      + text(label, cx, y + 80, t.text, { size: 13, anchor: 'middle' }) + text(number(value), cx, y + 98, t.soft, { size: 12.5, anchor: 'middle' })
+      + box(cx - 30, y + 108, 60, 3, 1.5, t.idle) + box(cx - 30, y + 108, Math.max(3, 60 * progress), 3, 1.5, metal);
   }).join('');
-  const bestDate = new Date(`${best.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  return canvas(w, h, `${number(sum)} contributions in the last ${period}`, blocks
-    + title(number(sum), 6, 28, t.text, 26) + text(`contributions in the last ${period}`, 6, 48, t.soft, { size: 13 })
-    + text(`${active} active days`, w - 6, h - 26, t.text, { size: 13, anchor: 'end' })
-    + text(`Best day: ${best.count} on ${bestDate}`, w - 6, h - 8, t.soft, { size: 13, anchor: 'end' }));
+  const h = Math.ceil(won.length / perRow) * row + 24;
+  const caption = `${number(d.total)} contributions since ${d.since}, longest streak ${d.longestStreak} days`;
+  return canvas(w, h, `${won.map((x) => `${x.label} ${number(x.value)}, grade ${x.rank}`).join('. ')}. ${caption}`,
+    cups + text(caption, w / 2, h - 8, t.soft, { size: 12.5, anchor: 'middle' }));
 };
 
-/** One strip: four totals, then repos by language as a thin bar. */
-export const stats = (t, d, { w, legendCols }) => {
-  const totals = [[compact(d.commits), 'Commits'], [number(d.pullRequests), 'Pull requests'], [number(d.repos), 'Public repos'], [`${d.longestStreak} days`, 'Longest streak']];
+/** Public repos by language, as one thin bar. */
+export const languages = (t, d, { w, legendCols }) => {
   const inner = w - 12;
-  const numbers = totals.map(([value, label], i) => {
-    const x = 6 + (i + 0.5) * (inner / 4);
-    return title(value, x, 26, t.text, 22, 'middle') + text(label, x, 45, t.soft, { size: 12.5, anchor: 'middle' });
-  }).join('');
   const sum = d.languages.reduce((all, [, n]) => all + n, 0);
   const colour = (name) => LANGUAGE_COLOURS[name] ?? LANGUAGE_COLOURS.Other;
   let x = 6;
   const bar = d.languages.map(([name, n]) => {
     const width = (n / sum) * inner;
-    const part = box(x, 68, width - 2, 6, 3, colour(name));
+    const part = box(x, 6, width - 2, 6, 3, colour(name));
     x += width;
     return part;
   }).join('');
   const cell = inner / legendCols;
   const legend = d.languages.map(([name, n], i) => {
-    const y = 96 + Math.floor(i / legendCols) * 20;
+    const y = 34 + Math.floor(i / legendCols) * 20;
     const label = `${name} ${n}`;
     const left = 6 + (i % legendCols) * cell + (cell - measure(label, { size: 12.5 }).width - 13) / 2;
     return `<circle cx="${round(left + 4)}" cy="${y - 4.5}" r="4" fill="${colour(name)}"/>` + text(label, left + 13, y, t.soft, { size: 12.5 });
   }).join('');
-  const rows = Math.ceil(d.languages.length / legendCols);
-  const label = [...totals.map((i) => i.join(' ')), ...d.languages.map((l) => `${l.join(' ')} repos`)].join(', ');
-  return canvas(w, 84 + rows * 20, label, numbers + bar + legend);
+  return canvas(w, 22 + Math.ceil(d.languages.length / legendCols) * 20, `Public repos by language: ${d.languages.map((l) => l.join(' ')).join(', ')}`, bar + legend);
 };
 
 const wordmark = (t, parts, cx, y) => {

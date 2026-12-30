@@ -21,8 +21,10 @@ const flatten = (collection) => collection.contributionCalendar.weeks
 const user = await query(`query($login: String!) {
   user(login: $login) {
     pullRequests { totalCount }
+    issues { totalCount }
+    followers { totalCount }
     repositoriesContributedTo(contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
-    contributionsCollection { contributionYears ${CALENDAR} }
+    contributionsCollection { contributionYears }
   }
 }`);
 
@@ -33,7 +35,7 @@ do {
     user(login: $login) {
       repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
         pageInfo { hasNextPage endCursor }
-        nodes { primaryLanguage { name } }
+        nodes { stargazerCount primaryLanguage { name } }
       }
     }
   }`, { cursor });
@@ -69,10 +71,12 @@ const languages = [...counts].map(([name, list]) => [name, list.length])
 const data = {
   total, since: years[0], longestStreak, commits,
   pullRequests: user.pullRequests.totalCount,
+  issues: user.issues.totalCount,
+  followers: user.followers.totalCount,
+  stars: repos.reduce((sum, repo) => sum + repo.stargazerCount, 0),
   repos: repos.length,
   contributedTo: user.repositoriesContributedTo.totalCount,
   languages,
-  days: flatten(user.contributionsCollection),
 };
 writeFileSync(new URL('./data.json', import.meta.url), `${JSON.stringify(data)}\n`);
 console.log(`${data.total} contributions, ${data.repos} repos, longest streak ${data.longestStreak} days`);

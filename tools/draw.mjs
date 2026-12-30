@@ -6,13 +6,11 @@ import * as icons from 'simple-icons';
 export const THEMES = {
   light: {
     mode: 0,
-    line: '#d1d9e0', text: '#1d1d1f', soft: '#6e6e73', idle: '#ebedf0', accent: '#28a745',
-    greens: ['#a6e3b5', '#5fc97c', '#2fa84f', '#1b7f39'],
+    line: '#d1d9e0', text: '#1d1d1f', soft: '#6e6e73', idle: '#ebedf0', accent: '#28a745', gold: '#d4a017', silver: '#8c98a5', engraving: '#ffffff',
   },
   dark: {
     mode: 1,
-    line: '#3d444d', text: '#f5f5f7', soft: '#a1a1a6', idle: '#262b32', accent: '#30d158',
-    greens: ['#1c5a30', '#23893f', '#2bb550', '#4be374'],
+    line: '#3d444d', text: '#f5f5f7', soft: '#a1a1a6', idle: '#262b32', accent: '#30d158', gold: '#e3b341', silver: '#b1bac4', engraving: '#1d1d1f',
   },
 };
 
@@ -69,7 +67,3 @@ export const logo = (file, x, y, size) => {
 export const canvas = (w, h, label, body, css = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${label}</title>`
   + `${css ? `<style>${css}</style>` : ''}${body}</svg>\n`;
-
-/** Darken a hex colour: 1 keeps it, 0 is black. */
-export const shade = (hex, amount) =>
-  `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * amount).toString(16).padStart(2, '0')).join('')}`;

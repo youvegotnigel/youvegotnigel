@@ -12,11 +12,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/skyline-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/skyline-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg"><img src="assets/skyline-light.svg" alt="My GitHub contributions over the last year, drawn as a skyline"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/trophies-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/trophies-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/trophies-dark.svg"><img src="assets/trophies-light.svg" alt="GitHub trophies for repositories, commits, pull requests and issues, with total contributions and longest streak"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/stats-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" alt="GitHub totals: commits, pull requests, public repos and longest streak, with public repos by main language"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/languages-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/languages-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="My public repos by main language"></picture>
 </p>
 
 <h4 align="center">What I work with</h4>
