@@ -11,7 +11,7 @@ export const HERO = {
 // Use [light, dark] where one value does not suit both themes. `scale` enlarges wide, short logos.
 export const TOOLS = [
   // UI testing
-  { label: 'Playwright', icon: 'siPlaywright', colour: '#2EAD33' },
+  { label: 'Playwright', logo: 'playwright.svg', scale: 1.15 },
   { label: 'Selenium', icon: 'siSelenium', colour: '#43B02A' },
   { label: 'Selenide', logo: ['selenide-light.svg', 'selenide-dark.svg'] },
   { label: 'Cypress', icon: 'siCypress', colour: ['#1FA67A', '#69D3A7'] },
@@ -28,7 +28,7 @@ export const TOOLS = [
   { label: 'TypeScript', icon: 'siTypescript', colour: '#3178C6' },
   { label: 'JavaScript', icon: 'siJavascript', colour: ['#E3B800', '#F7DF1E'] },
   { label: 'Java', logo: 'java.svg', scale: 1.15 },
-  { label: 'Python', icon: 'siPython', colour: ['#3776AB', '#4B8BBE'] },
+  { label: 'Python', logo: 'python.svg', scale: 1.25 },
   { label: 'Maven', icon: 'siApachemaven', colour: ['#C71A36', '#E8415B'] },
   { label: 'Allure', logo: 'allure.svg' },
   // CI and cloud
