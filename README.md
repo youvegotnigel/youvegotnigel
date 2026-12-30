@@ -22,7 +22,7 @@
 <h4 align="center">What I work with</h4>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/tools-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Selenide, Cypress, Cucumber, TestNG, Postman, Rest Assured, k6, JMeter, OWASP ZAP, axe-core, TypeScript, JavaScript, Java, Python, Maven, Allure, GitHub Actions, Jenkins, Azure DevOps, Docker and AWS"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/tools-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Selenide, Cypress, Appium, Katalon Studio, Cucumber, TestNG, Postman, Rest Assured, k6, JMeter, OWASP ZAP, axe-core, TypeScript, JavaScript, Java, Python, Maven, Allure, GitHub Actions, Jenkins, Azure DevOps, Docker, AWS, BrowserStack and Sauce Labs"></picture>
 </p>
 
 <h4 align="center">What I have built</h4>

@@ -58,7 +58,11 @@ export const logo = (file, x, y, size) => {
   const place = `x="${round(x)}" y="${round(y)}" width="${size}" height="${size}"`;
   if (file.endsWith('.png')) return `<image ${place} href="data:image/png;base64,${source.toString('base64')}"/>`;
   const [, tag, inner] = source.toString('utf8').match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
-  return `<svg ${place} viewBox="${tag.match(/viewBox="([^"]+)"/)[1]}" fill="none">${inner.replace(/>\s+</g, '><').trim()}</svg>`;
+  // Logos share one document, so their gradient ids are prefixed to keep them apart.
+  const prefix = file.replace(/\W/g, '');
+  const unique = inner.replace(/>\s+</g, '><').trim().replaceAll('xlink:href=', 'href=')
+    .replace(/\bid="/g, `id="${prefix}-`).replace(/url\(#/g, `url(#${prefix}-`).replace(/href="#/g, `href="#${prefix}-`);
+  return `<svg ${place} viewBox="${tag.match(/viewBox="([^"]+)"/)[1]}" fill="none">${unique}</svg>`;
 };
 
 /** A widget on a transparent background, so it sits directly on the page. */
