@@ -1,7 +1,6 @@
 // Refreshes data.json from the GitHub GraphQL API: GITHUB_TOKEN=... npm run fetch
 import { writeFileSync } from 'node:fs';
 import { LANGUAGE_COLOURS, USER } from './config.mjs';
-import { fetchNightly } from './nightly.mjs';
 
 const query = async (body, variables = {}) => {
   const response = await fetch(process.env.GITHUB_GRAPHQL_URL ?? 'https://api.github.com/graphql', {
@@ -74,7 +73,6 @@ const data = {
   contributedTo: user.repositoriesContributedTo.totalCount,
   languages,
   days: flatten(user.contributionsCollection),
-  nightly: await fetchNightly(process.env.GITHUB_TOKEN),
 };
 writeFileSync(new URL('./data.json', import.meta.url), `${JSON.stringify(data)}\n`);
 console.log(`${data.total} contributions, ${data.repos} repos, longest streak ${data.longestStreak} days`);

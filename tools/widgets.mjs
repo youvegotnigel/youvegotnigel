@@ -1,6 +1,5 @@
 import { HERO, LANGUAGE_COLOURS, LAYERS, REPOS, TOOLS } from './config.mjs';
 import { box, canvas, icon, logo, measure, round, shade, text, title } from './draw.mjs';
-import { activeSuites, SHOWN } from './nightly.mjs';
 
 const number = (n) => n.toLocaleString('en-US');
 const compact = (n) => (n >= 1000 ? `${round(Math.floor(n / 100) / 10)}k` : String(n));
@@ -125,26 +124,6 @@ export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${li
   + title(name, 20, 28, t.text, 15) + lines.map((l, i) => text(l, 20, 52 + i * 19, t.soft, { size: 13 })).join('')
   + text(lang, 370, 28, t.soft, { size: 12, anchor: 'end' })
   + `<circle cx="${round(362 - measure(lang, { size: 12 }).width)}" cy="24" r="4" fill="${LANGUAGE_COLOURS[lang]}"/>`);
-
-/** One bar per nightly run, newest on the right. Failures are red and half height, so colour is not the only cue. */
-export const nightly = (t, { days, nightly: suites }, { w, stacked }) => {
-  const active = activeSuites(suites, days.at(-1).date);
-  const [rowHeight, left, pitch] = stacked ? [54, 6, 12.7] : [34, 190, 15.5];
-  const colour = { pass: t.accent, fail: t.fail, none: t.idle };
-  const totals = active.map(({ runs }) => `${runs.filter((run) => run.result === 'pass').length} of ${runs.length} passed`);
-  const rows = active.map(({ name, runs }, i) => {
-    const y = i * rowHeight;
-    const top = stacked ? y + 26 : y + 5;
-    const bars = runs.map(({ result }, j) => {
-      const height = result === 'fail' ? 9 : 18;
-      return box(left + (SHOWN - runs.length + j) * pitch, top + 18 - height, pitch - 3.5, height, 2.5, colour[result]);
-    }).join('');
-    return text(name, 6, y + 18.5, t.text, { size: 13 }) + text(totals[i], w - 6, y + 18.5, t.soft, { size: 12.5, anchor: 'end' }) + bars;
-  }).join('');
-  const h = active.length * rowHeight + 24;
-  return canvas(w, h, `Nightly test runs. ${active.map(({ name }, i) => `${name}: ${totals[i]}`).join(', ')}`,
-    rows + text(`Last ${SHOWN} nightly runs, newest on the right`, w / 2, h - 6, t.soft, { size: 12, anchor: 'middle' }));
-};
 
 const covering = REPOS.filter((r) => r.covers);
 

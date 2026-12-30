@@ -40,9 +40,3 @@
 <p align="center">
   <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/coverage-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/coverage-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Test layers by framework. nios: UI, API, accessibility, contract and security. pw-ts-framework: UI, API, accessibility and security. toolshop-ui-tests: UI and accessibility. toolshop-api-tests: API and contract. selenide-cucumber-framework: UI and BDD."></picture>
 </p>
-
-<h4 align="center">Tested every night</h4>
-
-<p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/nightly-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/nightly-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/nightly-dark.svg"><img src="assets/nightly-light.svg" alt="Pass and fail history of the last 30 nightly test runs for each active framework"></picture>
-</p>
