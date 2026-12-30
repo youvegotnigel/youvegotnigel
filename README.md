@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="780" alt="Nigel Mulholland, Lead QE and Test Automation Architect. Making defects hard to introduce."></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Nigel Mulholland, Lead QE and Test Automation Architect. Making defects hard to introduce."></picture>
 </p>
 
 <p align="center">
@@ -12,17 +12,17 @@
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/skyline-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/skyline-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg"><img src="assets/skyline-light.svg" width="780" alt="My GitHub contributions over the last year, drawn as a skyline"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/skyline-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/skyline-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg"><img src="assets/skyline-light.svg" alt="My GitHub contributions over the last year, drawn as a skyline"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/stats-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="780" alt="GitHub totals: commits, pull requests, public repos and longest streak, with public repos by main language"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/stats-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" alt="GitHub totals: commits, pull requests, public repos and longest streak, with public repos by main language"></picture>
 </p>
 
 <h4 align="center">What I work with</h4>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/tools-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" width="780" alt="Playwright, Selenium, Cypress, Cucumber, TypeScript, Java, JavaScript, Python, Postman, k6, JMeter, OWASP ZAP, GitHub Actions, Jenkins, Docker and AWS"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Cypress, Cucumber, TypeScript, Java, JavaScript, Python, Postman, k6, JMeter, OWASP ZAP, GitHub Actions, Jenkins, Docker and AWS"></picture>
 </p>
 
 <p align="center">

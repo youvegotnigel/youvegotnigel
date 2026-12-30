@@ -92,19 +92,10 @@ export const stats = (t, d, { w, legendCols }) => {
   return canvas(w, 84 + rows * 20, label, numbers + bar + legend);
 };
 
-export const tools = (t, { w, cols }) => {
-  const [glyph, gap, rowHeight, size] = [16, 6, 32, 12];
-  // Each column is as wide as its longest label; the space left over is shared equally.
-  const widths = Array.from({ length: cols }, (_, c) => Math.max(...TOOLS.filter((_, i) => i % cols === c)
-    .map(([, label]) => glyph + gap + measure(label, { size }).width)));
-  const space = (w - 12 - widths.reduce((a, b) => a + b, 0)) / (cols - 1);
-  const lefts = widths.map((_, c) => 6 + widths.slice(0, c).reduce((a, b) => a + b, 0) + c * space);
-  return canvas(w, Math.ceil(TOOLS.length / cols) * rowHeight, `Tools: ${TOOLS.map((tool) => tool[1]).join(', ')}`, TOOLS.map(([key, label], i) => {
-    const left = lefts[i % cols];
-    const y = Math.floor(i / cols) * rowHeight + 8;
-    return icon(key, round(left), y, glyph, t.text) + text(label, left + glyph + gap, y + 12.5, t.soft, { size });
-  }).join(''));
-};
+/** Logos only, in a tidy grid. The names live on in the title and the README alt text. */
+export const tools = (t, { cols, size, cell, row }) =>
+  canvas(cols * cell, Math.ceil(TOOLS.length / cols) * row, `Tools: ${TOOLS.map(([, label]) => label).join(', ')}`,
+    TOOLS.map(([key], i) => icon(key, (i % cols) * cell + (cell - size) / 2, Math.floor(i / cols) * row + (row - size) / 2, size, t.text)).join(''));
 
 export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${lines.join(' ')}`,
   `<rect x="6.5" y="4.5" width="377" height="87" rx="8" fill="none" stroke="${t.line}"/>`
