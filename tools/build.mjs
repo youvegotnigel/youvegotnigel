@@ -17,8 +17,8 @@ const files = {
   'tools-mobile': (t) => widgets.tools(t, { cols: 4, size: 44, cell: 88, row: 92 }),
   song: (t) => widgets.song(t, { w: 780, h: 76, cover: 48, slim: true }),
   'song-mobile': (t) => widgets.song(t, { w: 390, h: 96, cover: 64, slim: false }),
-  coverage: (t) => widgets.coverage(t, { w: 780 }),
-  'coverage-mobile': (t) => widgets.coverageList(t, { w: 390 }),
+  coverage: (t) => widgets.coverage(t, { w: 780, nameWidth: 220, top: 30, size: 12.5, slant: false }),
+  'coverage-mobile': (t) => widgets.coverage(t, { w: 390, nameWidth: 184, top: 66, size: 11.5, slant: true }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),
   ...Object.fromEntries([...LINKS, ...REPORTS].map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
 };
