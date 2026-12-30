@@ -168,6 +168,18 @@ export const songPiecesNarrow = {
   youtube: (t) => canvas(144, 50, 'Play on YouTube', outline(t, 'M143.5 0V37.5a8 8 0 0 1-8 8H0') + player(t, PLAYERS.youtube, 5, 2, 126)),
 };
 
+/** Profile views, outlined like the link buttons. */
+export const views = (t, d) => {
+  const size = 13;
+  const label = 'Profile views';
+  const count = number(d.views);
+  const countX = 31 + measure(label, { size }).width + 7;
+  const full = Math.ceil(countX + measure(count, { size }).width + 13);
+  const eye = `<g transform="translate(12 13)" fill="none" stroke="${t.soft}" stroke-width="1.5"><path stroke-linejoin="round" d="M.8 7C2.3 4.2 4.5 2.7 7 2.7S11.7 4.2 13.2 7C11.7 9.8 9.5 11.3 7 11.3S2.3 9.8.8 7Z"/><circle cx="7" cy="7" r="1.9"/></g>`;
+  return canvas(full, 40, `${label}: ${count}`, `<rect x="4.5" y="4.5" width="${full - 9}" height="31" rx="8" fill="none" stroke="${t.line}"/>`
+    + eye + text(label, 31, 24.7, t.soft, { size }) + text(count, countX, 24.7, t.text, { size }));
+};
+
 /** A link button, outlined like the repo cards. */
 export const link = (t, [key, label]) => {
   const size = 13;

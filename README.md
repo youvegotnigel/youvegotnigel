@@ -7,6 +7,10 @@
 </p>
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/views-dark.svg"><img src="assets/views-light.svg" alt="Profile views"></picture><img src="https://komarev.com/ghpvc/?username=youvegotnigel" width="1" height="1" alt="">
+</p>
+
+<p align="center">
   I build test automation frameworks and the pipelines that run them.<br>
   8+ years in quality engineering, now leading an automation team in healthcare software.
 </p>
