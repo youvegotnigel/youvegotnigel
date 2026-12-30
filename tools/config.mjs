@@ -60,6 +60,7 @@ export const LINKS = [
   ['siLinkedin', 'LinkedIn', 'linkedin'],
   ['siMedium', 'Medium', 'medium'],
   ['siX', 'X', 'x'],
+  ['siLeetcode', 'LeetCode', 'leetcode'],
   [null, 'Portfolio', 'portfolio'],
 ];
 
