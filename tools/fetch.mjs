@@ -1,6 +1,7 @@
 // Refreshes data.json from the GitHub GraphQL API: GITHUB_TOKEN=... npm run fetch
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { LANGUAGE_COLOURS, USER } from './config.mjs';
+import { profileViews } from './views.mjs';
 
 const query = async (body, variables = {}) => {
   const response = await fetch(process.env.GITHUB_GRAPHQL_URL ?? 'https://api.github.com/graphql', {
@@ -68,6 +69,8 @@ const counts = Map.groupBy(repos, ({ primaryLanguage }) =>
 const languages = [...counts].map(([name, list]) => [name, list.length])
   .sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || b[1] - a[1]);
 
+const file = new URL('./data.json', import.meta.url);
+const previous = JSON.parse(readFileSync(file, 'utf8'));
 const data = {
   total, since: years[0], longestStreak, commits,
   pullRequests: user.pullRequests.totalCount,
@@ -76,7 +79,8 @@ const data = {
   stars: repos.reduce((sum, repo) => sum + repo.stargazerCount, 0),
   repos: repos.length,
   contributedTo: user.repositoriesContributedTo.totalCount,
+  views: await profileViews(previous.views),
   languages,
 };
-writeFileSync(new URL('./data.json', import.meta.url), `${JSON.stringify(data)}\n`);
+writeFileSync(file, `${JSON.stringify(data)}\n`);
 console.log(`${data.total} contributions, ${data.repos} repos, longest streak ${data.longestStreak} days`);

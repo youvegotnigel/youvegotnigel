@@ -13,6 +13,7 @@ const files = {
   'trophies-mobile': (t) => widgets.trophyRow(t, data, { w: 390, cols: 4 }),
   languages: (t) => widgets.languages(t, data, { w: 780, legendCols: 6 }),
   'languages-mobile': (t) => widgets.languages(t, data, { w: 390, legendCols: 3 }),
+  views: (t) => widgets.views(t, data),
   tools: (t) => widgets.tools(t, { cols: 7, size: 44, cell: 104, row: 92 }),
   'tools-mobile': (t) => widgets.tools(t, { cols: 4, size: 44, cell: 88, row: 92 }),
   ...Object.fromEntries(Object.entries(widgets.songPieces).map(([k, draw]) => [`song-${k}`, draw])),
