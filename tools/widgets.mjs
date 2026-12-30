@@ -113,24 +113,21 @@ export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${li
 
 const covering = REPOS.filter((r) => r.covers);
 
-/** Which test layers each framework covers, as a dot grid. */
-export const coverage = (t, { w }) => {
-  const [nameWidth, top, rowHeight] = [220, 30, 32];
+/** Which test layers each framework covers, as a dot grid. Narrow versions slant the headings to fit. */
+export const coverage = (t, { w, nameWidth, top, size, slant }) => {
+  const rowHeight = 32;
   const cell = (w - 12 - nameWidth) / LAYERS.length;
-  const cx = (i) => 6 + nameWidth + (i + 0.5) * cell;
-  const heads = LAYERS.map((layer, i) => text(layer, cx(i), 16, t.soft, { size: 12.5, anchor: 'middle' })).join('');
+  const cx = (i) => round(6 + nameWidth + (i + 0.5) * cell);
+  const heads = LAYERS.map((layer, i) => (slant
+    ? `<g transform="translate(${cx(i)} ${top - 9}) rotate(-45)">${text(layer, 0, 0, t.soft, { size })}</g>`
+    : text(layer, cx(i), 16, t.soft, { size, anchor: 'middle' }))).join('');
   const rows = covering.map(({ name, covers }, r) => {
     const y = top + r * rowHeight;
-    return box(6, y, w - 12, 1, 0, t.line) + text(name, 6, y + 21, t.text, { size: 13 })
-      + LAYERS.map((layer, i) => (covers.includes(layer) ? `<circle cx="${round(cx(i))}" cy="${y + 16.5}" r="5" fill="${t.accent}"/>` : '')).join('');
+    return box(6, y, w - 12, 1, 0, t.line) + text(name, 6, y + 21, t.text, { size: size + 0.5 })
+      + LAYERS.map((layer, i) => (covers.includes(layer) ? `<circle cx="${cx(i)}" cy="${y + 16.5}" r="5" fill="${t.accent}"/>` : '')).join('');
   }).join('');
   return canvas(w, top + covering.length * rowHeight + 4, coverageLabel, heads + rows);
 };
-
-/** The same facts as a list, since six columns do not fit a phone. */
-export const coverageList = (t, { w }) => canvas(w, covering.length * 48, coverageLabel, covering.map(({ name, covers }, i) =>
-  (i ? box(6, i * 48, w - 12, 1, 0, t.line) : '') + text(name, 6, i * 48 + 20, t.text, { size: 13.5 })
-  + text(covers.join(' · '), 6, i * 48 + 38, t.soft, { size: 12.5 })).join(''));
 
 const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
 
