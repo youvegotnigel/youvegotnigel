@@ -37,6 +37,13 @@ export const REPOS = [
   { file: 'cheat-sheet', name: 'playwright-commands-cheat-sheet', lines: ['Searchable commands, with guides', 'to waits, locators and fixtures'], lang: 'JavaScript' },
 ];
 
+export const LINKS = [
+  ['siLinkedin', 'LinkedIn', 'linkedin'],
+  ['siMedium', 'Medium', 'medium'],
+  ['siX', 'X', 'x'],
+  [null, 'Portfolio', 'portfolio'],
+];
+
 export const LANGUAGE_COLOURS = {
   Java: '#f08a24', TypeScript: '#3d8bf0', JavaScript: '#f2cc2f', Python: '#30b0a0', HTML: '#e5533d', Other: '#8e8e93',
 };

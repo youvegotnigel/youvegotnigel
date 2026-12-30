@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  I build test automation frameworks and the pipelines that run them.<br>
-  8+ years in quality engineering, now leading an automation team in healthcare software.
+  <a href="https://linkedin.com/in/nigel-mulholland"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn"></picture></a><a href="https://medium.com/@youvegotnigel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-medium-dark.svg"><img src="assets/link-medium-light.svg" alt="Medium"></picture></a><a href="https://x.com/youvegotnigel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img src="assets/link-x-light.svg" alt="X"></picture></a><a href="https://youvegotnigel.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" alt="Portfolio"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://linkedin.com/in/nigel-mulholland">LinkedIn</a> · <a href="https://medium.com/@youvegotnigel">Medium</a> · <a href="https://x.com/youvegotnigel">X</a> · <a href="https://youvegotnigel.github.io">Portfolio</a>
+  I build test automation frameworks and the pipelines that run them.<br>
+  8+ years in quality engineering, now leading an automation team in healthcare software.
 </p>
 
 <p align="center">

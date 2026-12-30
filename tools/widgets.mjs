@@ -111,3 +111,11 @@ export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${li
   + title(name, 20, 28, t.text, 15) + lines.map((l, i) => text(l, 20, 52 + i * 19, t.soft, { size: 13 })).join('')
   + text(lang, 370, 28, t.soft, { size: 12, anchor: 'end' })
   + `<circle cx="${round(362 - measure(lang, { size: 12 }).width)}" cy="24" r="4" fill="${LANGUAGE_COLOURS[lang]}"/>`);
+
+export const link = (t, [key, label]) => {
+  const width = measure(label, { size: 16.5 }).width;
+  const globe = `<g transform="translate(26 18)" fill="none" stroke="${t.text}" stroke-width="1.8"><circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="3.8" ry="8.6"/><path d="M1.4 10h17.2"/></g>`;
+  const full = Math.ceil(width + 30 + 52);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${full}" height="56" viewBox="0 0 ${full} 56" role="img"><title>${label}</title>${box(6, 6, full - 12, 44, 22, t.pill)}`
+    + `${key ? icon(key, 26, 18, 20, t.text) : globe}${text(label, 55, 34, t.text, { size: 16.5 })}</svg>\n`;
+};

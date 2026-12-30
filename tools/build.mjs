@@ -1,6 +1,6 @@
 // Draws every widget in light and dark: npm run build
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { REPOS } from './config.mjs';
+import { LINKS, REPOS } from './config.mjs';
 import { THEMES } from './draw.mjs';
 import * as widgets from './widgets.mjs';
 
@@ -16,6 +16,7 @@ const files = {
   tools: (t) => widgets.tools(t, { w: 780, cols: 8 }),
   'tools-mobile': (t) => widgets.tools(t, { w: 390, cols: 4 }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),
+  ...Object.fromEntries(LINKS.map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
 };
 
 const out = new URL('../assets/', import.meta.url);
