@@ -39,13 +39,16 @@ export const TOOLS = [
   { label: 'AWS', icon: 'siAmazonaws', colour: '#FF9900' },
 ];
 
+export const LAYERS = ['UI', 'API', 'Accessibility', 'Contract', 'Security', 'BDD'];
+
+// covers: the layers tested in that repo. nightly: its scheduled workflow file.
 // Same size, same treatment. Each becomes assets/repo-<file>-*.svg
 export const REPOS = [
-  { file: 'nios', name: 'nios', lines: ['UI, API, accessibility, contract', 'and security tests in one framework'], lang: 'TypeScript' },
-  { file: 'pw-ts', name: 'pw-ts-framework', lines: ['Strict typing and linting that block', 'broken tests before they merge'], lang: 'TypeScript' },
-  { file: 'toolshop-ui', name: 'toolshop-ui-tests', lines: ['UI tests built for people and AI', 'agents, with live dashboards'], lang: 'TypeScript' },
-  { file: 'toolshop-api', name: 'toolshop-api-tests', lines: ['API tests with contract checks', 'and known-bug tracking'], lang: 'TypeScript' },
-  { file: 'selenide-bdd', name: 'selenide-cucumber-framework', lines: ['Readable BDD tests in plain', 'English, with live Allure reports'], lang: 'Java' },
+  { file: 'nios', covers: ['UI', 'API', 'Accessibility', 'Contract', 'Security'], nightly: 'nightly-full.yml', name: 'nios', lines: ['UI, API, accessibility, contract', 'and security tests in one framework'], lang: 'TypeScript' },
+  { file: 'pw-ts', covers: ['UI', 'API', 'Accessibility', 'Security'], nightly: 'playwright.yml', name: 'pw-ts-framework', lines: ['Strict typing and linting that block', 'broken tests before they merge'], lang: 'TypeScript' },
+  { file: 'toolshop-ui', covers: ['UI', 'Accessibility'], nightly: 'ci.yml', name: 'toolshop-ui-tests', lines: ['UI tests built for people and AI', 'agents, with live dashboards'], lang: 'TypeScript' },
+  { file: 'toolshop-api', covers: ['API', 'Contract'], nightly: 'ci.yml', name: 'toolshop-api-tests', lines: ['API tests with contract checks', 'and known-bug tracking'], lang: 'TypeScript' },
+  { file: 'selenide-bdd', covers: ['UI', 'BDD'], name: 'selenide-cucumber-framework', lines: ['Readable BDD tests in plain', 'English, with live Allure reports'], lang: 'Java' },
   { file: 'cheat-sheet', name: 'playwright-commands-cheat-sheet', lines: ['Searchable commands, with guides', 'to waits, locators and fixtures'], lang: 'JavaScript' },
 ];
 
@@ -54,6 +57,14 @@ export const LINKS = [
   ['siMedium', 'Medium', 'medium'],
   ['siX', 'X', 'x'],
   [null, 'Portfolio', 'portfolio'],
+];
+
+// Live pages published by the repos, linked under the project cards.
+export const REPORTS = [
+  ['report', 'UI test dashboard', 'report-ui'],
+  ['report', 'API test dashboard', 'report-api'],
+  ['report', 'BDD Allure report', 'report-bdd'],
+  [null, 'Cheat sheet demo', 'report-cheat-sheet'],
 ];
 
 export const LANGUAGE_COLOURS = {

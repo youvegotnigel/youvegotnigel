@@ -6,12 +6,12 @@ import * as icons from 'simple-icons';
 export const THEMES = {
   light: {
     mode: 0,
-    line: '#d1d9e0', text: '#1d1d1f', soft: '#6e6e73', idle: '#ebedf0', accent: '#28a745',
+    line: '#d1d9e0', text: '#1d1d1f', soft: '#6e6e73', idle: '#ebedf0', accent: '#28a745', fail: '#d1242f',
     greens: ['#a6e3b5', '#5fc97c', '#2fa84f', '#1b7f39'],
   },
   dark: {
     mode: 1,
-    line: '#3d444d', text: '#f5f5f7', soft: '#a1a1a6', idle: '#262b32', accent: '#30d158',
+    line: '#3d444d', text: '#f5f5f7', soft: '#a1a1a6', idle: '#262b32', accent: '#30d158', fail: '#f85149',
     greens: ['#1c5a30', '#23893f', '#2bb550', '#4be374'],
   },
 };

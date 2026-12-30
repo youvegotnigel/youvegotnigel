@@ -1,5 +1,6 @@
-import { HERO, LANGUAGE_COLOURS, TOOLS } from './config.mjs';
+import { HERO, LANGUAGE_COLOURS, LAYERS, REPOS, TOOLS } from './config.mjs';
 import { box, canvas, icon, logo, measure, round, shade, text, title } from './draw.mjs';
+import { activeSuites, SHOWN } from './nightly.mjs';
 
 const number = (n) => n.toLocaleString('en-US');
 const compact = (n) => (n >= 1000 ? `${round(Math.floor(n / 100) / 10)}k` : String(n));
@@ -125,11 +126,56 @@ export const repo = (t, { name, lines, lang }) => canvas(390, 96, `${name}: ${li
   + text(lang, 370, 28, t.soft, { size: 12, anchor: 'end' })
   + `<circle cx="${round(362 - measure(lang, { size: 12 }).width)}" cy="24" r="4" fill="${LANGUAGE_COLOURS[lang]}"/>`);
 
+/** One bar per nightly run, newest on the right. Failures are red and half height, so colour is not the only cue. */
+export const nightly = (t, { days, nightly: suites }, { w, stacked }) => {
+  const active = activeSuites(suites, days.at(-1).date);
+  const [rowHeight, left, pitch] = stacked ? [54, 6, 12.7] : [34, 190, 15.5];
+  const colour = { pass: t.accent, fail: t.fail, none: t.idle };
+  const totals = active.map(({ runs }) => `${runs.filter((run) => run.result === 'pass').length} of ${runs.length} passed`);
+  const rows = active.map(({ name, runs }, i) => {
+    const y = i * rowHeight;
+    const top = stacked ? y + 26 : y + 5;
+    const bars = runs.map(({ result }, j) => {
+      const height = result === 'fail' ? 9 : 18;
+      return box(left + (SHOWN - runs.length + j) * pitch, top + 18 - height, pitch - 3.5, height, 2.5, colour[result]);
+    }).join('');
+    return text(name, 6, y + 18.5, t.text, { size: 13 }) + text(totals[i], w - 6, y + 18.5, t.soft, { size: 12.5, anchor: 'end' }) + bars;
+  }).join('');
+  const h = active.length * rowHeight + 24;
+  return canvas(w, h, `Nightly test runs. ${active.map(({ name }, i) => `${name}: ${totals[i]}`).join(', ')}`,
+    rows + text(`Last ${SHOWN} nightly runs, newest on the right`, w / 2, h - 6, t.soft, { size: 12, anchor: 'middle' }));
+};
+
+const covering = REPOS.filter((r) => r.covers);
+
+/** Which test layers each framework covers, as a dot grid. */
+export const coverage = (t, { w }) => {
+  const [nameWidth, top, rowHeight] = [220, 30, 32];
+  const cell = (w - 12 - nameWidth) / LAYERS.length;
+  const cx = (i) => 6 + nameWidth + (i + 0.5) * cell;
+  const heads = LAYERS.map((layer, i) => text(layer, cx(i), 16, t.soft, { size: 12.5, anchor: 'middle' })).join('');
+  const rows = covering.map(({ name, covers }, r) => {
+    const y = top + r * rowHeight;
+    return box(6, y, w - 12, 1, 0, t.line) + text(name, 6, y + 21, t.text, { size: 13 })
+      + LAYERS.map((layer, i) => (covers.includes(layer) ? `<circle cx="${round(cx(i))}" cy="${y + 16.5}" r="5" fill="${t.accent}"/>` : '')).join('');
+  }).join('');
+  return canvas(w, top + covering.length * rowHeight + 4, coverageLabel, heads + rows);
+};
+
+/** The same facts as a list, since six columns do not fit a phone. */
+export const coverageList = (t, { w }) => canvas(w, covering.length * 48, coverageLabel, covering.map(({ name, covers }, i) =>
+  (i ? box(6, i * 48, w - 12, 1, 0, t.line) : '') + text(name, 6, i * 48 + 20, t.text, { size: 13.5 })
+  + text(covers.join(' · '), 6, i * 48 + 38, t.soft, { size: 12.5 })).join(''));
+
+const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
+
 /** A link button, outlined like the repo cards. */
 export const link = (t, [key, label]) => {
   const size = 13;
   const full = Math.ceil(measure(label, { size }).width + 42);
   const globe = `<g transform="translate(12 13) scale(0.7)" fill="none" stroke="${t.soft}" stroke-width="2"><circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="3.8" ry="8.6"/><path d="M1.4 10h17.2"/></g>`;
+  const bars = `<path transform="translate(12 13)" fill="none" stroke="${t.soft}" stroke-width="2" stroke-linecap="round" d="M2 13V8M7 13V2M12 13V5"/>`;
+  const glyph = key === 'report' ? bars : key ? icon(key, 12, 13, 14, t.soft) : globe;
   return canvas(full, 40, label, `<rect x="4.5" y="4.5" width="${full - 9}" height="31" rx="8" fill="none" stroke="${t.line}"/>`
-    + `${key ? icon(key, 12, 13, 14, t.soft) : globe}${text(label, 31, 24.7, t.text, { size })}`);
+    + `${glyph}${text(label, 31, 24.7, t.text, { size })}`);
 };

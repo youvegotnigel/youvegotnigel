@@ -1,6 +1,6 @@
 // Draws every widget in light and dark: npm run build
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LINKS, REPOS } from './config.mjs';
+import { LINKS, REPORTS, REPOS } from './config.mjs';
 import { THEMES } from './draw.mjs';
 import * as widgets from './widgets.mjs';
 
@@ -15,8 +15,12 @@ const files = {
   'stats-mobile': (t) => widgets.stats(t, data, { w: 390, legendCols: 3 }),
   tools: (t) => widgets.tools(t, { cols: 6, size: 44, cell: 104, row: 92 }),
   'tools-mobile': (t) => widgets.tools(t, { cols: 4, size: 44, cell: 88, row: 92 }),
+  nightly: (t) => widgets.nightly(t, data, { w: 780, stacked: false }),
+  'nightly-mobile': (t) => widgets.nightly(t, data, { w: 390, stacked: true }),
+  coverage: (t) => widgets.coverage(t, { w: 780 }),
+  'coverage-mobile': (t) => widgets.coverageList(t, { w: 390 }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),
-  ...Object.fromEntries(LINKS.map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
+  ...Object.fromEntries([...LINKS, ...REPORTS].map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
 };
 
 const out = new URL('../assets/', import.meta.url);
