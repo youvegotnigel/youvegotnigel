@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Nigel Mulholland, Lead QE and Test Automation Architect. Making defects hard to introduce."></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme:dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Nigel Mulholland, Lead QE and Test Automation Architect. Making defects hard to introduce."></picture>
 </p>
 
 <p align="center">
@@ -12,17 +12,17 @@
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/trophies-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/trophies-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/trophies-dark.svg"><img src="assets/trophies-light.svg" alt="GitHub trophies for repositories, commits, pull requests and issues, with total contributions and longest streak"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme:dark)" srcset="assets/trophies-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/trophies-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/trophies-dark.svg"><img src="assets/trophies-light.svg" alt="GitHub trophies for repositories, commits, pull requests and issues, with total contributions and longest streak"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/languages-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/languages-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="My public repos by main language"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme:dark)" srcset="assets/languages-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/languages-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" alt="My public repos by main language"></picture>
 </p>
 
 <h4 align="center">What I work with</h4>
 
 <p align="center">
-  <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/tools-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Selenide, Cypress, Appium, Katalon Studio, Cucumber, TestNG, Postman, Rest Assured, k6, JMeter, OWASP ZAP, axe-core, TypeScript, JavaScript, Java, Python, Maven, Allure, GitHub Actions, Jenkins, Azure DevOps, Docker, AWS, BrowserStack and Sauce Labs"></picture>
+  <picture><source media="(max-width: 767px) and (prefers-color-scheme:dark)" srcset="assets/tools-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/tools-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Playwright, Selenium, Selenide, Cypress, Appium, Katalon Studio, Cucumber, TestNG, Postman, Rest Assured, k6, JMeter, OWASP ZAP, axe-core, TypeScript, JavaScript, Java, Python, Maven, Allure, GitHub Actions, Jenkins, Azure DevOps, Docker, AWS, BrowserStack and Sauce Labs"></picture>
 </p>
 
 <h4 align="center">What I have built</h4>
@@ -38,9 +38,9 @@
 <h4 align="center">What they cover</h4>
 
 <p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/coverage-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/coverage-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Test layers by framework. nios: UI, API, accessibility, contract and security. pw-ts-framework: UI, API, accessibility and security. toolshop-ui-tests: UI and accessibility. toolshop-api-tests: API and contract. selenide-cucumber-framework: UI and BDD."></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="assets/coverage-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/coverage-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Test layers by framework. nios: UI, API, accessibility, contract and security. pw-ts-framework: UI, API, accessibility and security. toolshop-ui-tests: UI and accessibility. toolshop-api-tests: API and contract. selenide-cucumber-framework: UI and BDD."></picture>
 </p>
 
 <p align="center">
-  <a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="assets/song-info-mobile-dark.svg"><source media="(max-width: 1279px)" srcset="assets/song-info-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-info-dark.svg"><img src="assets/song-info-light.svg" align="top" height="76" alt="My Only Vice (feat. The Weeknd) by Justice"></picture></a><a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="assets/song-spotify-mobile-dark.svg"><source media="(max-width: 1279px)" srcset="assets/song-spotify-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-spotify-dark.svg"><img src="assets/song-spotify-light.svg" align="top" alt="Play on Spotify"></picture></a><a href="https://www.youtube.com/watch?v=8HbTVEnDTAU"><picture><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="assets/song-youtube-mobile-dark.svg"><source media="(max-width: 1279px)" srcset="assets/song-youtube-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-youtube-dark.svg"><img src="assets/song-youtube-light.svg" align="top" alt="Play on YouTube"></picture></a>
+  <a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(max-width: 1279px) and (prefers-color-scheme:dark)" srcset="assets/song-info-mobile-dark.svg"><source media="(max-width: 1279px)" srcset="assets/song-info-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-info-dark.svg"><img src="assets/song-info-light.svg" align="top" height="76" alt="My Only Vice (feat. The Weeknd) by Justice"></picture></a><a href="https://open.spotify.com/track/2YzJU1k9F9TSXbN9wGzOTl"><picture><source media="(max-width: 1279px) and (prefers-color-scheme:dark)" srcset="assets/song-spotify-mobile-dark.svg"><source media="(max-width: 1279px)" srcset="assets/song-spotify-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-spotify-dark.svg"><img src="assets/song-spotify-light.svg" align="top" alt="Play on Spotify"></picture></a><a href="https://www.youtube.com/watch?v=8HbTVEnDTAU"><picture><source media="(max-width: 1279px) and (prefers-color-scheme:dark)" srcset="assets/song-youtube-mobile-dark.svg"><source media="(max-width: 1279px)" srcset="assets/song-youtube-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-youtube-dark.svg"><img src="assets/song-youtube-light.svg" align="top" alt="Play on YouTube"></picture></a>
 </p>
