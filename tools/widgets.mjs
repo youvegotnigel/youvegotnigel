@@ -131,41 +131,28 @@ export const coverage = (t, { w, nameWidth, top, size, slant }) => {
 
 const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
 
-const PLAYERS = {
-  spotify: { label: 'Spotify', key: 'siSpotify', colour: ['#1AA34A', '#1ED760'] },
-  youtube: { label: 'YouTube', key: 'siYoutube', colour: ['#FF0000', '#FF3B3B'] },
-};
-
-// The song card is three images side by side, because an image on GitHub can hold only one link.
-// Each piece draws its own part of the outline, and the pieces meet edge to edge.
-const outline = (t, d) => `<path d="${d}" fill="none" stroke="${t.line}"/>`;
-
-const player = (t, { label, key, colour }, x, y, w) => {
-  const left = x + (w - 22 - measure(label, { size: 13 }).width) / 2;
-  return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="30" rx="8" fill="none" stroke="${t.line}"/>`
-    + icon(key, round(left), y + 8, 15, colour[t.mode]) + text(label, left + 22, y + 20, t.text, { size: 13 });
-};
-
-const track = (t, x, y, cover, size) => `<clipPath id="cover"><rect x="${x}" y="${y}" width="${cover}" height="${cover}" rx="6"/></clipPath>`
-  + `<g clip-path="url(#cover)">${logo(SONG.cover, x, y, cover)}</g>`
-  + text(SONG.name, x + cover + 12, y + cover / 2 - 3, t.text, { size }) + text(SONG.artist, x + cover + 12, y + cover / 2 + 17, t.soft, { size: size - 1 });
-
-/** Desktop: one row. */
-export const songPieces = {
-  info: (t) => canvas(560, 76, `${SONG.name} by ${SONG.artist}`, outline(t, 'M560 4.5H14.5a8 8 0 0 0-8 8v51a8 8 0 0 0 8 8H560') + track(t, 18, 14, 48, 14)),
-  spotify: (t) => canvas(104, 76, 'Play on Spotify', outline(t, 'M0 4.5H104M0 71.5H104') + player(t, PLAYERS.spotify, 0, 22, 96)),
-  youtube: (t) => canvas(116, 76, 'Play on YouTube', outline(t, 'M0 4.5H101.5a8 8 0 0 1 8 8v51a8 8 0 0 1-8 8H0') + player(t, PLAYERS.youtube, 0, 22, 96)),
-};
-
-/**
- * Narrow screens: the song on top, both buttons below. The top piece is far wider than any screen and is
- * cropped to its centre, so it always fills the line and pushes the buttons underneath.
- */
-export const songPiecesNarrow = {
-  info: (t) => canvas(2000, 76, `${SONG.name} by ${SONG.artist}`, `<g transform="translate(856 0)">${outline(t, 'M.5 76V12.5a8 8 0 0 1 8-8h271a8 8 0 0 1 8 8V76')}${track(t, 13, 18, 44, 13)}</g>`)
-    .replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" '),
-  spotify: (t) => canvas(144, 50, 'Play on Spotify', outline(t, 'M.5 0V37.5a8 8 0 0 0 8 8H144') + player(t, PLAYERS.spotify, 13, 2, 126)),
-  youtube: (t) => canvas(144, 50, 'Play on YouTube', outline(t, 'M143.5 0V37.5a8 8 0 0 1-8 8H0') + player(t, PLAYERS.youtube, 5, 2, 126)),
+/** The song: a slim bar on desktop, a compact card on phones. The sound bars move gently. */
+export const song = (t, { w, h, cover, slim }) => {
+  const red = t.mode ? '#FF3B3B' : '#FF0000';
+  const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
+  const bars = (heights, x, base) => heights.map((height, i) =>
+    `<g class="b" style="animation-delay:-${round((i * 0.37) % 1.2)}s">${box(x + i * 5, base - height, 3, height, 1.5, red)}</g>`).join('');
+  const top = (h - cover) / 2;
+  const left = 18 + cover + 14;
+  const call = 'Play on YouTube';
+  const button = (x, y, width = 96) => {
+    const start = x + (width - 22 - measure('YouTube', { size: 13 }).width) / 2;
+    return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${width - 1}" height="30" rx="8" fill="none" stroke="${t.line}"/>`
+      + icon('siYoutube', round(start), y + 8, 15, red) + text('YouTube', start + 22, y + 20, t.text, { size: 13 });
+  };
+  const details = slim
+    ? text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 })
+      + bars([9, 16, 12, 18, 7, 14, 10], w - 163, 47) + button(w - 114, 22)
+    : text(SONG.label, left, 30, red, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 })
+      + bars([7, 13, 9, 14], w - 36, 31) + button(w - 114, 46);
+  return canvas(w, h, `${SONG.name} by ${SONG.artist}. ${call}`,
+    `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>`
+    + `<clipPath id="cover"><rect x="18" y="${top}" width="${cover}" height="${cover}" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, top, cover)}</g>${details}`, css);
 };
 
 /** Profile views, outlined like the link buttons. */
