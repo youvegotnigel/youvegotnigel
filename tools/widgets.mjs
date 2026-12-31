@@ -131,27 +131,61 @@ export const coverage = (t, { w, nameWidth, top, size, slant }) => {
 
 const coverageLabel = covering.map(({ name, covers }) => `${name}: ${covers.join(', ')}`).join('. ');
 
-/** The song: a slim bar on desktop, a compact card on phones. The sound bars move gently. */
+const NOTES = [
+  'M7.1 1v12a3.6 2.8 0 1 1-1.5-2.3V1ZM7.1 1c.6 2.8 4 3.2 3.3 7-.7-1.9-1.9-2.5-3.3-2.800Z',
+  'M4.6 2.5 13.6 1v10.500a3 2.4 0 1 1-1.4-2V4.600L6 5.700v7.300a3 2.4 0 1 1-1.4-2Z',
+];
+
+/** Desktop: a record spins behind the cover and notes drift from the title to the button. */
+const songWide = (t, { w, h, cover, red, button }) => {
+  const middle = h / 2;
+  const disc = 18 + cover + 2;
+  const record = `<g class="v" style="transform-origin:${disc}px ${middle}px"><circle cx="${disc}" cy="${middle}" r="22" fill="#17171a" stroke="${t.line}"/>`
+    + [18, 14.5, 11].map((r) => `<circle cx="${disc}" cy="${middle}" r="${r}" fill="none" stroke="#3a3a40"/>`).join('')
+    + `<path d="M${disc} ${middle}l20.4-8.2a22 22 0 0 1 0 16.4l-40.8-16.4a22 22 0 0 0 0 16.4Z" fill="#fff" opacity=".14"/>`
+    + `<circle cx="${disc}" cy="${middle}" r="7" fill="#F08A4B"/><circle cx="${disc}" cy="${middle}" r="1.5" fill="#17171a"/></g>`;
+
+  const left = disc + 22 + 14;
+  const from = left + Math.max(measure(SONG.name, { size: 14 }).width, measure(SONG.artist, { size: 13 }).width) + 18;
+  const to = w - 114 - 28;
+  const count = 8;
+  const seconds = 12;
+  const colours = [t.mode ? '#8F72E8' : '#7B5BD6', '#F08A4B', red];
+  // Each note is placed where it starts, so the notes are still spread out when motion is turned off.
+  const notes = Array.from({ length: count }, (_, i) => {
+    const part = (i + 0.5) / count;
+    const x = round(from + part * (to - from));
+    return `<g transform="translate(${x} ${middle - 8 + (i % 2 ? 7 : -7)})"><g class="n" style="--a:${round(from - x)}px;--b:${round(to - x)}px;animation-delay:-${round(part * seconds)}s">`
+      + `<path class="u" style="animation-delay:-${round((i * 0.7) % 3.2)}s" fill="${colours[i % 3]}" d="${NOTES[i % 2]}"/></g></g>`;
+  }).join('');
+  const css = `.v{animation:v 5s linear infinite}@keyframes v{to{transform:rotate(360deg)}}.n{animation:n ${seconds}s linear infinite}`
+    + '@keyframes n{from{transform:translateX(var(--a));opacity:0}10%,90%{opacity:1}to{transform:translateX(var(--b));opacity:0}}'
+    + '.u{animation:u 1.6s ease-in-out infinite alternate}@keyframes u{from{transform:translateY(-4px)}to{transform:translateY(4px)}}'
+    + '@media (prefers-reduced-motion:reduce){.v,.n,.u{animation:none}}';
+  return { css, behind: record, details: text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 }) + notes + button(w - 114, 22) };
+};
+
+/** Phones: a compact card with small sound bars that move gently. */
+const songNarrow = (t, { w, cover, red, button }) => {
+  const left = 18 + cover + 14;
+  const bars = [7, 13, 9, 14].map((height, i) =>
+    `<g class="b" style="animation-delay:-${round((i * 0.37) % 1.2)}s">${box(w - 36 + i * 5, 31 - height, 3, height, 1.5, red)}</g>`).join('');
+  const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
+  return { css, behind: '', details: text(SONG.label, left, 30, red, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 }) + bars + button(w - 114, 46) };
+};
+
+/** The song card. The whole card is one link, because an image on GitHub can hold only one. */
 export const song = (t, { w, h, cover, slim }) => {
   const red = t.mode ? '#FF3B3B' : '#FF0000';
-  const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
-  const bars = (heights, x, base) => heights.map((height, i) =>
-    `<g class="b" style="animation-delay:-${round((i * 0.37) % 1.2)}s">${box(x + i * 5, base - height, 3, height, 1.5, red)}</g>`).join('');
-  const top = (h - cover) / 2;
-  const left = 18 + cover + 14;
-  const call = 'Play on YouTube';
   const button = (x, y, width = 96) => {
     const start = x + (width - 22 - measure('YouTube', { size: 13 }).width) / 2;
     return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${width - 1}" height="30" rx="8" fill="none" stroke="${t.line}"/>`
       + icon('siYoutube', round(start), y + 8, 15, red) + text('YouTube', start + 22, y + 20, t.text, { size: 13 });
   };
-  const details = slim
-    ? text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 })
-      + bars([9, 16, 12, 18, 7, 14, 10], w - 163, 47) + button(w - 114, 22)
-    : text(SONG.label, left, 30, red, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 })
-      + bars([7, 13, 9, 14], w - 36, 31) + button(w - 114, 46);
-  return canvas(w, h, `${SONG.name} by ${SONG.artist}. ${call}`,
-    `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>`
+  const { css, behind, details } = (slim ? songWide : songNarrow)(t, { w, h, cover, red, button });
+  const top = (h - cover) / 2;
+  return canvas(w, h, `${SONG.name} by ${SONG.artist}. Play on YouTube`,
+    `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>${behind}`
     + `<clipPath id="cover"><rect x="18" y="${top}" width="${cover}" height="${cover}" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, top, cover)}</g>${details}`, css);
 };
 
