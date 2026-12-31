@@ -72,8 +72,8 @@ export const REPORTS = [
   [null, 'Cheat sheet demo', 'report-cheat-sheet'],
 ];
 
-// The song card. To change it, replace tools/logos/song-cover.jpg and the links in README.md too.
-export const SONG = { name: 'My Only Vice (feat. The Weeknd)', artist: 'Justice', cover: 'song-cover.jpg' };
+// The song card. To change it, replace tools/logos/song-cover.jpg and the link in README.md too.
+export const SONG = { label: 'On repeat', name: 'Guilty as Sin x About You', artist: 'Taylor Swift and The 1975', cover: 'song-cover.jpg' };
 
 export const LANGUAGE_COLOURS = {
   Java: '#f08a24', TypeScript: '#3d8bf0', JavaScript: '#f2cc2f', Python: '#30b0a0', HTML: '#e5533d', Other: '#8e8e93',
