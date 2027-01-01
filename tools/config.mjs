@@ -72,8 +72,11 @@ export const REPORTS = [
   [null, 'Cheat sheet demo', 'report-cheat-sheet'],
 ];
 
-// The song card. To change it, replace tools/logos/song-cover.jpg and the link in README.md too.
+// The song card. To change it, replace tools/logos/song-cover.jpg and the links in README.md too.
 export const SONG = { label: 'On repeat', name: 'Guilty as Sin x About You', artist: 'Taylor Swift and The 1975', cover: 'song-cover.jpg' };
+
+// The song on YouTube Music. It sits under the card, because the card image can hold only one link.
+export const SONG_LINKS = [['siYoutubemusic', 'YouTube Music', 'song-youtube-music', ['#FF0000', '#FF3B3B']]];
 
 export const LANGUAGE_COLOURS = {
   Java: '#f08a24', TypeScript: '#3d8bf0', JavaScript: '#f2cc2f', Python: '#30b0a0', HTML: '#e5533d', Other: '#8e8e93',

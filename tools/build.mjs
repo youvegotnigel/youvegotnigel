@@ -1,6 +1,6 @@
 // Draws every widget in light and dark: npm run build
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LINKS, REPORTS, REPOS } from './config.mjs';
+import { LINKS, REPORTS, REPOS, SONG_LINKS } from './config.mjs';
 import { THEMES } from './draw.mjs';
 import * as widgets from './widgets.mjs';
 
@@ -21,7 +21,7 @@ const files = {
   coverage: (t) => widgets.coverage(t, { w: 780, nameWidth: 220, top: 30, size: 12.5, slant: false }),
   'coverage-mobile': (t) => widgets.coverage(t, { w: 390, nameWidth: 184, top: 66, size: 11.5, slant: true }),
   ...Object.fromEntries(REPOS.map((r) => [`repo-${r.file}`, (t) => widgets.repo(t, r)])),
-  ...Object.fromEntries([...LINKS, ...REPORTS].map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
+  ...Object.fromEntries([...LINKS, ...REPORTS, ...SONG_LINKS].map((l) => [`link-${l[2]}`, (t) => widgets.link(t, l)])),
 };
 
 const out = new URL('../assets/', import.meta.url);

@@ -202,12 +202,12 @@ export const views = (t, d) => {
 };
 
 /** A link button, outlined like the repo cards. */
-export const link = (t, [key, label]) => {
+export const link = (t, [key, label, , colours]) => {
   const size = 13;
   const full = Math.ceil(measure(label, { size }).width + 42);
   const globe = `<g transform="translate(12 13) scale(0.7)" fill="none" stroke="${t.soft}" stroke-width="2"><circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="3.8" ry="8.6"/><path d="M1.4 10h17.2"/></g>`;
   const bars = `<path transform="translate(12 13)" fill="none" stroke="${t.soft}" stroke-width="2" stroke-linecap="round" d="M2 13V8M7 13V2M12 13V5"/>`;
-  const glyph = key === 'report' ? bars : key ? icon(key, 12, 13, 14, t.soft) : globe;
+  const glyph = key === 'report' ? bars : key ? icon(key, 12, 13, 14, colours?.[t.mode] ?? t.soft) : globe;
   return canvas(full, 40, label, `<rect x="4.5" y="4.5" width="${full - 9}" height="31" rx="8" fill="none" stroke="${t.line}"/>`
     + `${glyph}${text(label, 31, 24.7, t.text, { size })}`);
 };

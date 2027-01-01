@@ -46,5 +46,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=Zmb6Wrk8Oxg&amp;t=38s"><picture><source media="(max-width: 767px) and (prefers-color-scheme:dark)" srcset="assets/song-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/song-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark.svg"><img src="assets/song-light.svg" alt="Guilty as Sin x About You by Taylor Swift and The 1975. Play on YouTube"></picture></a>
+  <a href="https://www.youtube.com/watch?v=Zmb6Wrk8Oxg&amp;t=38s"><picture><source media="(max-width: 767px) and (prefers-color-scheme:dark)" srcset="assets/song-mobile-dark.svg"><source media="(max-width: 767px)" srcset="assets/song-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/song-dark.svg"><img src="assets/song-light.svg" alt="Guilty as Sin x About You by Taylor Swift and The 1975. Play on YouTube"></picture></a><br>
+  <a href="https://music.youtube.com/watch?v=BgL3_f2USPY&amp;t=38s"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-song-youtube-music-dark.svg"><img src="assets/link-song-youtube-music-light.svg" alt="Play on YouTube Music"></picture></a>
 </p>
