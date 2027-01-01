@@ -137,7 +137,7 @@ const NOTES = [
 ];
 
 /** Desktop: a record spins behind the cover and notes drift from the title to the button. */
-const songWide = (t, { w, h, cover, red, button }) => {
+const songWide = (t, { h, cover, red, button }) => {
   const middle = h / 2;
   const disc = 18 + cover + 2;
   const record = `<g class="v" style="transform-origin:${disc}px ${middle}px"><circle cx="${disc}" cy="${middle}" r="22" fill="#17171a" stroke="${t.line}"/>`
@@ -147,8 +147,8 @@ const songWide = (t, { w, h, cover, red, button }) => {
 
   const left = disc + 22 + 14;
   const from = left + Math.max(measure(SONG.name, { size: 14 }).width, measure(SONG.artist, { size: 13 }).width) + 18;
-  const to = w - 114 - 28;
-  const count = 8;
+  const to = 522 - 24;
+  const count = 5;
   const seconds = 12;
   const colours = [t.mode ? '#8F72E8' : '#7B5BD6', '#F08A4B', red];
   // Each note is placed where it starts, so the notes are still spread out when motion is turned off.
@@ -162,31 +162,39 @@ const songWide = (t, { w, h, cover, red, button }) => {
     + '@keyframes n{from{transform:translateX(var(--a));opacity:0}10%,90%{opacity:1}to{transform:translateX(var(--b));opacity:0}}'
     + '.u{animation:u 1.6s ease-in-out infinite alternate}@keyframes u{from{transform:translateY(-4px)}to{transform:translateY(4px)}}'
     + '@media (prefers-reduced-motion:reduce){.v,.n,.u{animation:none}}';
-  return { css, behind: record, details: text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 }) + notes + button(w - 114, 22) };
+  return { css, behind: record, details: text(SONG.name, left, 35, t.text, { size: 14 }) + text(SONG.artist, left, 55, t.soft, { size: 13 }) + notes + button('siYoutube', 'YouTube', 522, 22, 96) };
 };
 
-/** Phones: a compact card with small sound bars that move gently. */
+/** Phones and tablets: a compact card with small sound bars that move gently. */
 const songNarrow = (t, { w, cover, red, button }) => {
   const left = 18 + cover + 14;
   const bars = [7, 13, 9, 14].map((height, i) =>
     `<g class="b" style="animation-delay:-${round((i * 0.37) % 1.2)}s">${box(w - 36 + i * 5, 31 - height, 3, height, 1.5, red)}</g>`).join('');
   const css = '.b{animation:e 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes e{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}';
-  return { css, behind: '', details: text(SONG.label, left, 30, red, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 }) + bars + button(w - 114, 46) };
+  return { css, behind: '', details: text(SONG.label, left, 30, red, { size: 12 }) + text(SONG.name, left, 53, t.text, { size: 14 }) + text(SONG.artist, left, 73, t.soft, { size: 13 }) + bars + button('siYoutube', 'YouTube', 18, 92, w - 36) };
 };
 
-/** The song card. The whole card is one link, because an image on GitHub can hold only one. */
-export const song = (t, { w, h, cover, slim }) => {
+/**
+ * The song card. An image on GitHub can hold only one link, so the card is cut in two at `cut`:
+ * the first piece opens YouTube and the second, with its own button, opens YouTube Music.
+ */
+export const song = (t, { w, h, cover, slim, cut, second }) => {
   const red = t.mode ? '#FF3B3B' : '#FF0000';
-  const button = (x, y, width = 96) => {
-    const start = x + (width - 22 - measure('YouTube', { size: 13 }).width) / 2;
+  const button = (key, label, x, y, width) => {
+    const start = x + (width - 22 - measure(label, { size: 13 }).width) / 2;
     return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${width - 1}" height="30" rx="8" fill="none" stroke="${t.line}"/>`
-      + icon('siYoutube', round(start), y + 8, 15, red) + text('YouTube', start + 22, y + 20, t.text, { size: 13 });
+      + icon(key, round(start), y + 8, 15, red) + text(label, start + 22, y + 20, t.text, { size: 13 });
   };
+  const outline = `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>`;
+  if (second) {
+    const music = slim ? button('siYoutubemusic', 'YouTube Music', 626, 22, 136) : button('siYoutubemusic', 'YouTube Music', 18, 131, w - 36);
+    return canvas(slim ? w - cut : w, slim ? h : h - cut, 'Play on YouTube Music',
+      `<g transform="translate(${slim ? `${-cut} 0` : `0 ${-cut}`})">${outline}${music}</g>`);
+  }
   const { css, behind, details } = (slim ? songWide : songNarrow)(t, { w, h, cover, red, button });
-  const top = (h - cover) / 2;
-  return canvas(w, h, `${SONG.name} by ${SONG.artist}. Play on YouTube`,
-    `<rect x="6.5" y="4.5" width="${w - 13}" height="${h - 9}" rx="8" fill="none" stroke="${t.line}"/>${behind}`
-    + `<clipPath id="cover"><rect x="18" y="${top}" width="${cover}" height="${cover}" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, top, cover)}</g>${details}`, css);
+  const top = slim ? (h - cover) / 2 : 16;
+  return canvas(slim ? cut : w, slim ? h : cut, `${SONG.name} by ${SONG.artist}. Play on YouTube`,
+    `${outline}${behind}<clipPath id="cover"><rect x="18" y="${top}" width="${cover}" height="${cover}" rx="6"/></clipPath><g clip-path="url(#cover)">${logo(SONG.cover, 18, top, cover)}</g>${details}`, css);
 };
 
 /** Profile views, outlined like the link buttons. */

@@ -72,7 +72,7 @@ export const REPORTS = [
   [null, 'Cheat sheet demo', 'report-cheat-sheet'],
 ];
 
-// The song card. To change it, replace tools/logos/song-cover.jpg and the link in README.md too.
+// The song card. To change it, replace tools/logos/song-cover.jpg and the links in README.md too.
 export const SONG = { label: 'On repeat', name: 'Guilty as Sin x About You', artist: 'Taylor Swift and The 1975', cover: 'song-cover.jpg' };
 
 export const LANGUAGE_COLOURS = {
